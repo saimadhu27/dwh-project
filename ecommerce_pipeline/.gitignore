@@ -1,0 +1,12 @@
+
+target/
+dbt_packages/
+logs/
+
+.DS_Store
+.vscode/
+venv/
+logs/
+__pycache__/
+*.py[cod]
+dev.duckdb
