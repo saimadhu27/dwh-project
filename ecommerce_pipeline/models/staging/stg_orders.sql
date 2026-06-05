@@ -1,16 +1,7 @@
 {{ config(materialized='view') }}
 
 with raw_orders as (
-    select
-        order_id,
-        customer_id,
-        order_date,
-        ship_date,
-        delivery_date,
-        status,
-        channel,
-        discount_amount,
-        order_total
+    select *
     from {{ ref('orders') }}
 ),
 
@@ -63,7 +54,10 @@ normalized_orders as (
             else 'other'
         end as order_channel,
         try_cast(nullif(trim(discount_amount), '') as double) as discount_amount,
-        try_cast(nullif(trim(order_total), '') as double) as order_total
+        try_cast(nullif(trim(order_total), '') as double) as order_total,
+        order_date as order_date_raw,
+        ship_date as ship_date_raw,
+        delivery_date as delivery_date_raw
     from (
         select
             *,

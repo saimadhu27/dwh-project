@@ -1,17 +1,7 @@
 {{ config(materialized='table')}}
 
 with raw_customers as (
-    select
-        customer_id,
-        first_name,
-        last_name,
-        email,
-        phone,
-        city,
-        state,
-        zip_code,
-        signup_date,
-        age
+    select *
     from {{ ref('customers')}}
 ),
 
@@ -56,6 +46,7 @@ normalized_customers as (
             try_cast(strptime(signup_date, '%m-%d-%Y') as date),
             try_cast(strptime(signup_date, '%Y/%m/%d') as date)
         ) as signup_date,
+        signup_date as signup_date_raw
     from raw_customers
 )
 
