@@ -1,6 +1,7 @@
 version: 2
 
 models:
+  ## Orders table
   - name: stg_orders
     description: >
       One row per order. Statuses and channels are standardised to lowercase.
@@ -83,3 +84,278 @@ models:
  
       - name: delivery_date_raw
         description: Original raw delivery_date string from source — kept for debugging failed date parses.
+
+  ## Customers table
+  - name: stg_customers
+    description: >
+      Information about customers. One row per customer.
+
+    columns:
+      - name: customer_id
+        description: Primary key - unique identifier for each customer.
+        tests:
+          - unique
+          - not_null
+
+      - name: first_name
+        description: First name of the customer.
+        tests:
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: "^[A-Z]"
+      
+      - name: last_name
+        description: Last name of the customer.
+        tests:
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: "^[A-Z]"
+
+      - name: email
+        description: Email address of the customer.
+
+      - name: phone
+        description: Phone number of the customer.
+
+      - name: city
+        description: City where the customer is located.
+
+      - name: state
+        description: State where the customer is located.
+        tests:
+          - accepted_values:
+              values:
+                - Florida
+                - California
+                - New York
+                - Texas
+                - Colorado
+                - Washington
+                - Illinois
+                - Georgia
+      
+      - name: zip_code
+        description: ZIP code of the customer's location.
+
+      - name: signup_date
+        description: Date when the customer signed up.
+
+      - name: signup_date_raw
+        description: Original raw signup_date, just kept for debugging purposes.
+
+  ## Products table
+  - name: stg_products
+    description: >
+      Product information. One row per product.
+
+    columns:
+      - name: product_id
+        description: Primary key - unique identifier for each product.
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Name of the product.
+
+      - name: category
+        description: Product category.
+        tests:
+          - accepted_values:
+              values:
+                - Electronics
+                - Clothing
+                - Home
+                - Beauty
+                - Sports
+                - Toys
+                - Automotive
+                - Books
+                - Home & Garden
+                - Food & Grocery
+                - Office Supplies
+                - Unknown
+      
+      - name: sku
+        description: >
+          Stock Keeping Unit code. Should be unique per product but one duplicate
+          (SKU-84177) exists in the source across two distinct products — flagged
+          as a warning rather than an error. 6 rows have no SKU.
+        tests:
+          - unique:
+              severity: warn
+              config:
+                where: "sku is not null"
+ 
+      - name: price
+        description: Retail selling price in USD. 
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+              config:
+                where: "price is not null"
+ 
+      - name: cost
+        description: Unit cost (COGS) in USD.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+              config:
+                where: "cost is not null"
+ 
+      - name: gross_margin
+        description: >
+          price - cost, rounded to 2 dp. 
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              config:
+                where: "gross_margin is not null"
+ 
+      - name: margin_pct
+        description: >
+          (price - cost) / price, rounded to 4 dp. Between 0 and 1 for all
+          observed rows.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
+              config:
+                where: "margin_pct is not null"
+ 
+      - name: stock_qty
+        description: Current units in stock.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              config:
+                where: "stock_qty is not null"
+ 
+      - name: brand
+        description: Name of the brand.
+ 
+      - name: weight_kg
+        description: Product weight in kilograms.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+              config:
+                where: "weight_kg is not null"
+ 
+      - name: avg_rating
+        description: >
+          Average customer rating.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1.0
+              max_value: 5.0
+              config:
+                where: "avg_rating is not null"
+ 
+      - name: has_missing_data
+        description: >
+          True when any of price, cost, or sku is null.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+  
+  ## Payments table
+  - name: stg_payments
+    description: >
+      Contains information about payments for orders. One row per payment.
+ 
+    columns:
+ 
+      - name: payment_id
+        description: Primary key.
+        tests:
+          - not_null
+          - unique
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: "^[a-f0-9]{32}$"
+ 
+      - name: order_id
+        description: >
+          Foreign key to stg_orders. One payment per order.
+        tests:
+          - not_null
+          - unique
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: "^[a-f0-9]{32}$"
+ 
+      - name: payment_type
+        description: How the customer paid.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set:
+                - Credit Card
+                - Debit Card
+                - PayPal
+                - Cash
+                - Bank Transfer
+                - Unknown
+ 
+      - name: amount
+        description: >
+          Payment amount in USD.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+              config:
+                where: "amount is not null"
+ 
+      - name: currency
+        description: Currency of the payment amount.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set:
+                - USD
+ 
+      - name: payment_status
+        description: Status of the payment.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set:
+                - Success
+                - Failed
+                - Pending
+                - Unknown
+ 
+      - name: payment_date
+        description: Date when the payment was made.
+ 
+      - name: payment_date_raw
+        description: Original unparsed payment_date string retained for debugging.
+ 
+      - name: transaction_ref
+        description: Transaction id of the payment.
+        tests:
+          - unique:
+              severity: warn
+              config:
+                where: "transaction_ref is not null"
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: "^TXN[0-9]+$"
+              config:
+                where: "transaction_ref is not null"
+ 
+      - name: is_successful
+        description: True when payment_status is 'Success'.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+ 
+      - name: has_missing_data
+        description: True when any of amount, payment_date, or payment_status is null.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+ 
