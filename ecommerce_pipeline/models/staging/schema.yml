@@ -358,4 +358,75 @@ models:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
- 
+  
+  ## Reviews table
+  - name: stg_reviews
+    description: Contains customer reviews for products. One row per review.
+
+    columns:
+
+      - name: review_id
+        description: Primary key.
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Foreign key to stg_orders. One review per order.
+        tests:
+          - not_null
+
+      - name: rating
+        description: Customer rating for the product, from 1 to 5.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+              config:
+                where: "rating is not null"
+      
+      - name: sentiment
+        description: Sentiment of the review text.
+        tests:
+          - accepted_values:
+              values:
+                - Positive
+                - Neutral
+                - Negative
+
+      - name: comment
+        description: Customer's comment on the product.
+      
+      - name: has_comment
+        descripition: If the customer commented on the product then its true, otherwise its false.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+
+      - name: helpful_votes
+        description: Number of helpful votes the review received.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              config:
+                where: "helpful_votes is not null"
+
+      - name: is_verified_purchase
+        description: If the review is from a verified purchase then its true, otherwise its false.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+              config:
+                where: "is_verified_purchase is not null"
+
+      - name: review_date
+        description: Date when the review was submitted.
+      
+      - name: has_missing_data
+        description: True when any of rating, review_date or verified_purchase is null, else false.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+
