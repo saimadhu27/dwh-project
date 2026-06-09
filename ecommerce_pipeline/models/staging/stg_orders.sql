@@ -12,12 +12,13 @@ normalized_orders as (
         coalesce(
             try_cast(order_date as date),
             try_cast(order_date as timestamp)::date,
-            try_cast(strptime(order_date, '%m/%d/%Y') as date),
-            try_cast(strptime(order_date, '%d-%m-%Y') as date),
-            try_cast(strptime(order_date, '%d %b %Y') as date),
-            try_cast(strptime(order_date, '%d %B %Y') as date),
-            try_cast(strptime(order_date, '%m-%d-%Y') as date),
-            try_cast(strptime(order_date, '%Y/%m/%d') as date)
+            try_strptime(order_date, '%Y-%m-%dT%H:%M:%SZ'),
+            try_strptime(order_date, '%m/%d/%Y'),
+            try_strptime(order_date, '%d-%m-%Y'),  
+            try_strptime(order_date, '%m-%d-%Y'),
+            try_strptime(order_date, '%d %b %Y'),
+            try_strptime(order_date, '%d %B %Y'),
+            try_strptime(order_date, '%Y/%m/%d')
         ) as order_date,
         coalesce(
             try_cast(ship_date as date),
@@ -45,6 +46,7 @@ normalized_orders as (
             when status_clean in ('shipped', 'shiped', 'shippd') then 'shipped'
             when status_clean in ('delivered', 'deliverd', 'delvered', 'delviry', 'delieved') then 'delivered'
             when status_clean in ('cancelled', 'canceled', 'cancel') then 'cancelled'
+            when status_clean in ('returned', 'Returned', 'RETURNED', 'returnd', 'rturned') then 'returned'
             else 'unknown'
         end as order_status,
         case
@@ -53,8 +55,8 @@ normalized_orders as (
             when channel_clean in ('in-store', 'instore', 'store', 'in store') then 'in-store'
             else 'other'
         end as order_channel,
-        try_cast(nullif(trim(discount_amount), '') as double) as discount_amount,
-        try_cast(nullif(trim(order_total), '') as double) as order_total,
+        discount_amount,
+        order_total,
         order_date as order_date_raw,
         ship_date as ship_date_raw,
         delivery_date as delivery_date_raw
@@ -78,10 +80,6 @@ final_orders as (
         order_channel as channel,
         discount_amount,
         order_total,
-        case
-            when order_total is not null and discount_amount is not null then order_total - discount_amount
-            else order_total
-        end as net_order_value,
         case
             when order_date is not null and ship_date is not null then cast(ship_date - order_date as integer)
             else null

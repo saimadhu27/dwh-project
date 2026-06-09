@@ -1,3 +1,5 @@
+{{ config(materialized='view') }}
+
 with raw_payments as (
 
     select * from {{ ref('payments') }}

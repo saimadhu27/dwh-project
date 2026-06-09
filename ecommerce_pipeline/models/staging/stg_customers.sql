@@ -1,4 +1,4 @@
-{{ config(materialized='table')}}
+{{ config(materialized='view')}}
 
 with raw_customers as (
     select *
@@ -9,8 +9,8 @@ with raw_customers as (
 normalized_customers as (
     select 
         customer_id,
-        UPPER(LEFT(first_name,  1)) + LOWER(SUBSTRING(first_name, 2, LEN(first_name))) as first_name,
-        UPPER(LEFT(last_name,  1)) + LOWER(SUBSTRING(last_name, 2, LEN(last_name))) as last_name,
+        UPPER(LEFT(first_name, 1)) || LOWER(SUBSTRING(first_name, 2, LEN(first_name))) as first_name,
+        UPPER(LEFT(last_name, 1))  || LOWER(SUBSTRING(last_name, 2, LEN(last_name)))   as last_name,
         email,
         phone,
         city,

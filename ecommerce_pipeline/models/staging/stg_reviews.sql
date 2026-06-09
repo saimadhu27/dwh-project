@@ -1,3 +1,5 @@
+{{ config(materialized='view') }}
+
 with raw_reviews as (
 
     select * from {{ ref('reviews') }}

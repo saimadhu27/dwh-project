@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: >
+      One row per order. Statuses and channels are standardised to lowercase.
+      Null ship/delivery dates are expected for pending or processing orders.
+
+    columns:
+
+      - name: order_id
+        description: Primary key — unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Foreign key to stg_customers.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+      - name: order_date
+        description: Timestamp when the order was placed.
+        tests:
+          - not_null
+
+      - name: ship_date
+        description: Date the order was shipped. Null for pending or processing orders.
+
+      - name: delivery_date
+        description: Date the order was delivered. Null until delivery is confirmed.
+
+      - name: order_status
+        description: Status of the order.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - cancelled
+                - shipped
+                - delivered
+                - pending
+                - processing
+                - returned
+                - unknown
+
+      - name: channel
+        description: Channel through which the order was placed.
+        tests:
+          - accepted_values:
+              values:
+                - mobile
+                - web
+                - in-store
+                - other
+
+      - name: discount_amount
+        description: Discount applied to the order in dollars. Null means no discount.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+
+      - name: order_total
+        description: Gross order value in dollars before subtracting discounts.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+ 
+      - name: days_to_ship
+        description: Number of days between order_date and ship_date. Null if either date is missing.
+ 
+      - name: days_to_delivery
+        description: Number of days between ship_date and delivery_date. Null if either date is missing.
+ 
+      - name: order_date_raw
+        description: Original raw order_date string from source — kept for debugging failed date parses.
+ 
+      - name: ship_date_raw
+        description: Original raw ship_date string from source — kept for debugging failed date parses.
+ 
+      - name: delivery_date_raw
+        description: Original raw delivery_date string from source — kept for debugging failed date parses.
