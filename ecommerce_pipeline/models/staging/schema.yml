@@ -430,3 +430,100 @@ models:
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
 
+  ## Order items table
+  - name: stg_order_items
+    description: One row per product in an order. Orders with multiple products will have multiple rows in this table.
+
+    columns:
+     
+      - name: order_id
+        description: Foreign key to stg_orders.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+
+      - name: line_item_number
+        description: Line item number for the product within the order. Starts at 1 for each order and increments for each additional product.
+
+      - name: order_item_id
+        description: Surrogate key generated from (order_id, line_item). Unique per row.
+        tests:
+          - not_null
+          - unique
+ 
+      - name: product_id
+        description: Foreign key to stg_products.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+ 
+      - name: quantity
+        description: Units ordered for this line item. 
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 100
+              config:
+                where: "quantity is not null"
+ 
+      - name: unit_price
+        description: Price per unit in USD at time of order.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+              config:
+                where: "unit_price is not null"
+ 
+      - name: line_discount
+        description: Discount applied to this line item in USD.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+ 
+      - name: gross_line_total
+        description: unit_price * quantity, rounded to 2dp. Null when quantity or unit_price is null.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              config:
+                where: "gross_line_total is not null"
+ 
+      - name: net_line_total
+        description: gross_line_total - line_discount, rounded to 2dp. 
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              severity: warn
+              config:
+                where: "net_line_total is not null"
+ 
+      - name: discount_pct
+        description: line_discount / gross_line_total, rounded to 4dp. 
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
+              severity: warn
+              config:
+                where: "discount_pct is not null"
+ 
+      - name: is_discounted
+        description: True when line_discount is not null and greater than 0.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+ 
+      - name: has_missing_data
+        description: True when quantity or unit_price is null.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [true, false]
+ 

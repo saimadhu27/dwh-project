@@ -12,7 +12,7 @@ normalized_order_items as (
         line_item as line_item_number,
 
         -- surrogate key: unique identifier per order line
-        {{ dbt_utils.generate_surrogate_key(['order_id', 'line_item']) }}
+        md5(concat_ws('-', order_id, cast(line_item as varchar)))
                                                                 as order_item_id,
         
         product_id,
