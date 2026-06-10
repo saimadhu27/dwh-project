@@ -282,8 +282,9 @@ models:
         tests:
           - not_null
           - unique
-          - dbt_expectations.expect_column_values_to_match_regex:
-              regex: "^[a-f0-9]{32}$"
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
  
       - name: payment_type
         description: How the customer paid.
@@ -375,6 +376,9 @@ models:
         description: Foreign key to stg_orders. One review per order.
         tests:
           - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
 
       - name: rating
         description: Customer rating for the product, from 1 to 5.
@@ -515,13 +519,6 @@ models:
  
       - name: is_discounted
         description: True when line_discount is not null and greater than 0.
-        tests:
-          - not_null
-          - dbt_expectations.expect_column_values_to_be_in_set:
-              value_set: [true, false]
- 
-      - name: has_missing_data
-        description: True when quantity or unit_price is null.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:

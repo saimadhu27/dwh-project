@@ -37,12 +37,6 @@ normalized_order_items as (
             else false
         end as is_discounted,
 
-        case
-            when quantity  is null then true
-            when unit_price is null then true
-            else false
-        end as has_missing_data
-
     from raw_order_items
 
 )

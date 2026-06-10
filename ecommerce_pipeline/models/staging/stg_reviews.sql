@@ -32,7 +32,6 @@ normalized_reviews as (
         coalesce(helpful_votes, 0) as helpful_votes,
 
         -- verified_purchase standardization
-        -- raw data has: 'yes','Yes','no','No','TRUE','FALSE','1','0'
         case upper(trim(verified_purchase))
             when 'YES'   then true
             when 'TRUE'  then true

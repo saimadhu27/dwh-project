@@ -1,201 +1,201 @@
 product_id,product_name,category,sku,price,cost,stock_qty,brand,weight_kg,avg_rating
-5ba36c76767847dbab753a456c38ab8c,Men's Running Shorts,Clotheing,SKU-46048,50.46,19.21,4467,Nike,0.69,
-d91b51da7f6546558a9cb5cf7a5ea097,Jump Starter 1000A,Automotve,SKU-68878,324.72,114.29,3462,Stanley,19.15,
-6582996de4e44f6785a60a9bfb3e81a6,Address Labels 300 Pack,Office Supplies,SKU-70217,194.69,90.25,2962,Avery,1.01,
-37a2c7f47d18433fad52ebbd979533d1,Men's Compression Top,Cloting,SKU-69429,115.79,53.39,2187,Under Armour,1.52,3.1
-6884bba525954914aa3925182104c7bc,PM Facial Moisturising Lotion,Beauti,SKU-83000,52.01,,262,CeraVe,1.42,3.3
-829a978dac834eb58dcdab0832d004aa,Diet Coke 24-Pack,Food&Grocery,SKU-70142,8.69,4.98,4788,Coca-Cola,7.3,1.6
-7ee2f57a4230489ca873bc1b82d77a92,Men's 501 Jeans,Clotheing,SKU-30969,132.42,48.87,3834,Levi's,,3.9
-acb76b52af894c48956f4fd69514468a,Niacinamide 10% Serum,Beauti,SKU-54587,68.03,33.07,2157,The Ordinary,10.2,3.5
-4c3cdaa444024c27ad4ca18a9af6e8ff,Golf Driver,Sporst,SKU-31174,391.52,,2655,Callaway,7.32,4.2
-45d556a3c08f435584f3608c64ca22fe,Triplus Fineliner 20-Pack,Office Supplies,SKU-73699,195.65,99.74,3893,Staedtler,10.6,4.9
-dee7da0613fc4ece8a88236dee3764af,NBA Basketball,Sporst,SKU-62296,328.43,158.12,991,,0.52,
-5bf370b6c99b4e9aa64f837927c2bfa2,Noise Cancelling Headphones,Electronics,SKU-14117,160.29,67.55,1755,LG,17.66,2.0
-e45565e3759e49f692596808ae858efc,Women's Yoga Pants,Clotheing,SKU-66498,129.21,,806,Adidas,16.03,1.8
-fa1155f9ca0945fd848da08fb0598c8a,Roomba Robot Vacuum,home & garden,SKU-42742,69.54,41.2,802,iRobot,16.74,4.7
-a8104adeb1a2419ba20ec4bcfacff06f,Pike Place Ground Coffee 500g,Food & Grocrey,SKU-62565,9.89,3.47,3727,Starbucks,14.64,3.6
-1fc7836321bb4d979b408a1b71ef5384,Air Zoom Running Shoes,SPORTS,SKU-81066,163.66,59.74,4350,Nike,1.69,3.4
-6d47a7e43a6e4281b15c19bddfa4cb5a,Women's Leggings,CLOTHING,SKU-42271,21.52,8.06,4630,Lululemon,4.16,2.0
-32ab6c5e24b645b2a6e77c1755064de6,Fusion5 Razor,Beautty,,95.06,49.33,4404,Gillette,18.67,4.5
-dd3a668aac5148e8bb4d68e240b4d743,Multi-Use Spray 400ml,Automative,SKU-90173,323.79,164.71,4543,WD-40,18.78,
-cfe60d54e1e5494d91d7cfa88ee7c21c,Regenerist Eye Cream,BEAUTY,SKU-37607,34.51,18.64,4002,Olay,1.11,
-1a6a3083d1d5496a95ad35fa84e13221,Espresso Machine,Home and Garden,SKU-31178,445.82,,616,Breville,,2.5
-a98bfed4607f42808737dcf23b9c7541,Wireless Earbuds,Electronis,SKU-15229,435.94,185.21,4586,Bose,12.45,4.7
-d75ba34e6f5a4af7ab6b0ac92305e0e2,Hedge Trimmer,home & garden,SKU-13248,740.33,432.88,2032,Black+Decker,2.25,4.4
-4c5537477dae4b7f9ef4654efd18f9b7,Original Crisps 200g,Food and Grocery,SKU-39831,33.67,15.81,568,Pringles,12.87,4.9
-cf341c1142234eff8b7455dfb2db3190,Women's Leggings,Cloting,SKU-33405,295.22,106.72,2831,Lululemon,12.16,2.5
-8e74e7ba66e44cb594094e2c141c5477,Technic Formula 1 Car Set,TOYS,SKU-80575,282.37,161.26,3533,LEGO,6.67,4.4
-4e89a93bdac644c189037c8ae5dfb256,Epic Ink Liner,beauty,SKU-52753,47.86,18.58,3105,NYX,12.35,
-c6fef85562504360add7c5208c9c8e83,Kids Learning Tablet,TOYS,SKU-89516,142.16,68.61,3876,VTech,14.75,2.1
-b5a30003ffdb4d7086e4e351fc02d820,Men's Casual Joggers,Clothng,SKU-98184,243.89,,3892,Uniqlo,9.16,3.3
-b3c8280e273849b48b123769505b4533,Mario Kart Racing Set,Toyz,SKU-95990,268.32,163.17,3482,Nintendo,13.95,3.2
-7f3cb3b932d84e559e46a2e6cf119eaa,Lawn Fertilizer 5kg,home & garden,SKU-97500,451.54,201.02,3625,Scotts,10.15,3.2
-efbeec0275b64ce38cbb633864a5f487,Pike Place Ground Coffee 500g,Food and Grocery,SKU-42406,15.3,8.92,1959,,5.79,2.3
-584958d11a214284ab3847af735db1a3,Mountain Bike Helmet,Sport,SKU-30028,41.46,19.58,3406,Decathlon,7.85,
-fc516cb696124f44a087c8f5d4460bb3,Heavy Duty Stapler,office supplies,SKU-10772,61.82,28.87,3432,Swingline,16.02,3.0
-39a1541df26f4b2aa90abd9e1a2c36e4,Elite 2.0 Blaster,Toy's,SKU-99016,218.62,131.64,,Nerf,,3.6
-09b830566d084414a0f248c6997c35dc,Wireless Earbuds,electronics,SKU-52906,667.14,385.85,3453,Bose,0.49,5.0
-ac190e406b074c25b8558965eff458fe,Bluetooth Speaker,Electronics,SKU-42411,60.34,23.88,937,JBL,14.02,1.7
-1224be94d2cc4f60b9ff552ed87df197,Waterproof Rain Jacket,Clothng,SKU-50768,17.44,7.74,3074,Columbia,1.61,
-f91aed3f12f241d88a8751669a52ee25,MX Keys Wireless Keyboard,Office Supplies,SKU-84177,71.39,34.16,4144,,8.46,2.7
-444eb8fabccd4b0e93f407692c0dd738,Energy Bar Variety 12-Pack,Food & Grocrey,SKU-67080,27.03,14.74,4408,Clif Bar,16.53,2.3
-24d71338307d470586ee5a5411e8a00f,PM Facial Moisturising Lotion,beauty,SKU-41963,87.62,48.23,4049,CeraVe,4.32,2.4
-a47e6e91e5e34d2a98ca4764503896ab,3-Step Skin Care Kit,Beauty,SKU-77715,17.4,9.85,1968,Clinique,9.87,1.4
-76201400a9a74f57ac4b1071ffa6f3bf,Epic Ink Liner,BEAUTY,SKU-58368,81.97,39.15,2709,NYX,6.2,3.9
-fd5881563f6642a487434fd0dfaa278f,Air Fryer XL,Home & Gardn,SKU-73464,475.76,275.02,823,Philips,7.28,3.8
-ac498f82050c4ac5986d791a2afce2a8,PlayStation 5 Controller,Electronis,SKU-26551,1510.52,,2329,Sony,,4.8
-2b4e202a3aee4044b29eef91046af649,Kitchen Creations Set,Toys,SKU-85631,20.8,8.21,2489,Play-Doh,11.21,3.4
-9c2ce9a820ad4270a176d163f516b158,Kitchen Creations Set,toys,SKU-48974,297.05,131.18,4994,Play-Doh,15.28,
-17c91e1eb006447ba8dcce9b07000e0d,Wiper Blades Front Pair,Automotve,SKU-10350,277.29,,2360,Bosch,9.14,4.7
-4ee1a9504a044c3ca27c890d417a6972,Mountain Bike Helmet,Sports,SKU-81376,82.99,35.66,488,Decathlon,15.0,2.2
-37e5bb50f23b40f4945fbeb067195ade,Baby Activity Gym,TOYS,SKU-80776,,10.4,2640,,4.66,4.4
-dbd8346142a64a5da09a40e9f7b5863b,Advanced Night Repair Serum,Beauty,SKU-32962,99.46,62.14,4795,Estee Lauder,19.38,2.6
-34b7d1c9289144349113009164bd9d32,Coffee Maker 12-Cup,home & garden,SKU-74942,,449.53,3725,Cuisinart,2.41,4.5
-0549cdf82b884700a63c20bff35e352c,Roof Rack System,automotive,SKU-17104,147.89,85.32,422,Thule,18.56,3.8
-aa95c89b90b144079252aa88d8bb5202,MX Keys Wireless Keyboard,Office Suppleis,SKU-30758,5.68,2.68,929,Logitech,16.66,3.9
-527ebed856354aa2989a81a8db0441e3,Pike Place Ground Coffee 500g,Food & Grocrey,SKU-69871,20.4,12.78,1118,Starbucks,15.82,4.7
-3fa605b75c42485e829f98a4be5ce393,Gentle Skin Cleanser,Beautty,SKU-86931,100.68,61.37,3967,Cetaphil,10.91,2.3
-a77d90feb30741899c087b8f9ffe5b7e,Heavy Duty Stapler,Office Suppleis,,149.7,84.07,3162,Swingline,13.08,4.9
-e9b3979aea3e4ba89aebbe00e96ef6f4,The Art of Statistics,Books,SKU-67711,55.33,19.62,1264,Wiley,5.37,
-3f9552168fed4f659ab12a5baf5443a4,Jump Starter 1000A,Automative,SKU-92155,304.95,,560,Stanley,5.82,1.4
-53927adff0fe41e6a9bfd4a2cc13ba64,Women's Sports Bra,Clothng,SKU-49251,23.33,13.74,3070,Puma,8.3,1.7
-1d398452469245c4aea4d67fa3f90263,1000 Piece Jigsaw Puzzle,Toy's,SKU-41566,177.02,74.29,3764,,16.11,3.7
-436b0b79270e4789b6a02bbacde4710e,Zero to One - Peter Thiel,Bookss,SKU-93746,,21.38,3151,Penguin,7.69,2.2
-ea9d5d2579834c088e50b8947639114b,Baby Activity Gym,Toys,SKU-84177,234.59,150.63,4069,Fisher-Price,15.54,4.2
-1fbee0acd1874bc9b487a01e2912657f,Epic Ink Liner,Beauti,SKU-96400,24.82,9.41,322,NYX,11.63,1.4
-c068b0c3be244f82b7b9d5f127602e22,Air Fryer XL,Home & Gardn,SKU-80701,299.02,149.67,1347,Philips,9.69,4.0
-a309c1221ac6479b99a81aa11967529f,Men's 501 Jeans,Clothng,SKU-98647,294.17,188.32,2996,Levi's,5.36,2.5
-27accd5637a940398f0e51dbbac73ce2,Star Wars Millennium Falcon,Toy's,SKU-58689,73.97,26.44,4599,Lego,12.99,2.9
-3ab481ff20d54d3a9051995e0663bfaa,Men's 501 Jeans,Clothing,SKU-14877,152.85,57.95,1111,Levi's,18.99,3.2
-0b47c39f056c47b0809a9f8b161c253f,Pop! Marvel Collectible Figure,Toys,SKU-74139,282.01,122.37,1779,Funko,,3.7
-9586fb900bf742c8bc2a3207351ddeaa,Atomic Habits - James Clear,books,SKU-46160,14.34,8.67,1737,Penguin,0.53,2.0
-ba2627fb2e564d89902e774928e75f98,Men's Casual Joggers,CLOTHING,SKU-37152,245.78,103.2,,Uniqlo,2.98,2.0
-48cf17d8c33747cabb9428e3a7351f4f,MacBook Pro 14-inch,Electronics,SKU-56955,491.09,219.58,429,Apple,,2.8
-bac9dea50fc148fa95e5a855c7b74eba,Whole Milk 1 Gallon,Food & Grocrey,,39.58,24.15,3752,,19.97,
-76c407166f384ac3a54c4dd70c1175d2,Tomato Ketchup 700ml,Food & Grocery,SKU-52219,5.14,2.22,4492,Heinz,11.99,3.0
-fe59968e9f794cb99d54474765da07ee,Men's Casual Joggers,Clotheing,SKU-95316,169.88,103.57,1871,Uniqlo,8.03,2.3
-3186a01c8508461db7b274401f4df963,Espresso Machine,home & garden,SKU-18799,77.43,37.13,3052,Breville,11.77,2.3
-fa21c486605a4116b4879444928de2c5,Star Wars Millennium Falcon,Toy's,SKU-16743,182.11,82.95,1742,Lego,16.96,
-da54d9e1cec04649a1e7efd6fbe933e7,Squash Racket,sports,SKU-83526,411.02,219.51,215,Head,,2.1
-0f1064eacad54b9da390daf5e4ca1119,Atomic Habits - James Clear,Boks,SKU-28776,28.83,11.32,251,Penguin,7.59,1.6
-ceb398449b36434fb611d3005094a166,Printer Paper A4 500 Sheets,Office Supplies,SKU-16895,151.61,55.33,3629,HP,8.9,
-c2b4d6a33e3841588be51a732e40ec59,Epic Ink Liner,Beauti,SKU-87743,101.72,36.99,4909,NYX,18.91,4.1
-9d95ff3e03c44d77b58df15f40ecc548,Energy Bar Variety 12-Pack,food & grocery,SKU-33028,27.55,11.54,2901,Clif Bar,,4.7
-5c19263eea2845a4af9dd1893906a02a,Heavy Duty Stapler,Ofice Supplies,SKU-93904,25.68,9.15,3769,Swingline,1.85,2.0
-52ac72627ac14eaa88fa8a2fe1c0e0ee,Star Wars Millennium Falcon,Tois,SKU-54500,234.83,87.57,4346,Lego,7.05,4.3
-2857c21f41ca459bbe4a7494bf734d92,Roomba Robot Vacuum,Home & Gardn,SKU-32740,610.56,333.76,4047,iRobot,11.63,4.5
-f8d5bd340a9b41ca9e22e2e5c3cd68d5,The Art of Statistics,Book,SKU-51436,11.54,5.57,2250,Wiley,1.58,1.2
-638532dcbfe34c91900383193b29639d,Men's Chino Trousers,CLOTHING,SKU-76462,178.29,113.44,336,Tommy Hilfiger,13.07,2.9
-1d25ec78d98646398b296949dafcbafa,Waterproof Rain Jacket,Cloting,SKU-21053,60.03,25.47,3599,Columbia,7.34,2.5
-7f1b404efb71431aa0624bcc0f2e2249,Bluetooth Speaker,Elecronics,SKU-94843,672.78,348.09,2064,JBL,18.14,2.3
-a0bf623f574544a0960b60e1b5560867,Python Crash Course 3rd Edition,Book,SKU-96787,38.93,24.58,3085,Wiley,2.64,4.8
-4b3d4f865832402f9f3b129f61d6869f,Women's T-Shirt,Clotheing,SKU-65496,15.28,6.76,2799,Calvin Klein,4.61,1.3
-aeba966feb9e46ca8ed63d3a37048888,Headlight Restoration Kit,Auto,,138.01,80.03,3086,3M,13.89,4.6
-48fcf79f49c24919bc27b3a85e0e4430,Deep Work - Cal Newport,Book,SKU-41133,39.74,22.88,1916,HarperCollins,16.19,4.3
-1d64686feb7c462fab352927ec1a6044,Pike Place Ground Coffee 500g,Food and Grocery,SKU-60052,22.09,8.81,4953,Starbucks,12.86,
-cc5eb036a1d247519b1dafd9f26b272e,Men's Slim Fit Shirt,Clothing,SKU-31012,272.53,107.43,1818,Zara,18.62,2.6
-e971bd33b4c943a8bc84c88d358ceeb3,Women's Hoodie,Clothng,SKU-13694,38.72,21.85,1196,Gap,16.61,1.6
-fc0200639b2748a7927f8ca915375860,LaserJet Printer,Electronics,SKU-12490,1673.22,861.11,4323,HP,4.83,2.0
-660ac16890594271b10f9600eee72a2b,Women's Yoga Pants,clothing,SKU-88215,193.26,100.98,2386,Adidas,4.89,
-6b0bc984088946a489d492593e13111b,Polo Shirt,CLOTHING,SKU-76496,157.2,55.98,356,Ralph Lauren,,4.2
-521f3dca7bb64612b2c4cac54e6ddf36,Waterproof Rain Jacket,CLOTHING,SKU-53583,112.16,50.65,3806,Columbia,3.73,3.9
-e3279b42df2c444eb0c6a236c399c882,Air Zoom Running Shoes,Sprots,SKU-15492,161.93,76.02,3878,Nike,3.9,4.1
-9979c4d644124d739845ea7cae5095f6,Waterproof Rain Jacket,Cloting,SKU-67272,225.55,139.48,1530,Columbia,18.49,4.2
-45440eee9c20476ea34fed3edd8530f9,Intuos Drawing Tablet,Office Suppleis,SKU-81496,23.2,10.4,3652,Wacom,13.83,1.2
-833c9e1a111a42c1b1832979699905fd,Baby Activity Gym,Toy's,SKU-17518,193.06,88.61,1310,Fisher-Price,12.19,
-0d3be259b0604c0baf72d8ee83107e2b,Designing Data-Intensive Applications,books,,15.97,7.75,3636,O'Reilly,10.64,3.6
-da015a3987034d4baa302808cf6831b8,Smart Thermostat,HOME & GARDEN,SKU-60723,103.02,60.01,1757,Nest,18.34,1.5
-952ed30c85364dacbf5e111d969cc2b4,Tomato Ketchup 700ml,Food&Grocery,SKU-51889,36.05,18.57,2457,Heinz,18.55,4.2
-078a25034780407daf0bb1199811f687,Squash Racket,Sprots,SKU-41029,22.87,11.81,4519,Head,1.41,3.9
-b853ec094e6d4432bbd2fb442053369f,Star Wars Millennium Falcon,TOYS,SKU-19666,98.51,36.67,4238,Lego,15.63,1.7
-b4d249775c00482d9fa89256deb5c12c,Gaming Mouse,Electronics,SKU-77908,346.01,154.6,2834,Razer,,1.8
-0604978b33944b7da29bec4b16724f57,Advanced Night Repair Serum,BEAUTY,SKU-22245,29.44,18.62,4957,Estee Lauder,0.92,1.3
-b587c640520f418dbeab5c7f7151981d,Epic Ink Liner,Beuty,SKU-84991,97.64,48.76,2372,NYX,4.97,2.6
-48f26e35d6214a42aaa0d8aabdce5993,Smart Thermostat,home & garden,SKU-73471,278.74,109.57,2615,Nest,19.51,2.5
-cc7a854f9e7445c1aff476e63e511aba,Tomato Ketchup 700ml,Food and Grocery,SKU-68929,6.64,2.9,3425,Heinz,3.28,3.3
-1048219a81754ec5b6c1a87dfb33812c,Whole Milk 1 Gallon,food & grocery,SKU-75373,25.86,9.75,3745,Organic Valley,,3.0
-4aeb60f45ac04a718e3acd6c966b3b7b,Excellence Dark Chocolate 70%,FOOD & GROCERY,SKU-11071,22.67,13.94,3303,Lindt,11.45,
-54cde55a3f464c4bb30d1f97a2f0a14e,Hybrid Solutions Car Wax,AUTOMOTIVE,SKU-99181,55.81,21.15,2777,Turtle Wax,2.97,
-67fd9123b20041caadf4a47aca6ba9be,Clean Code - Robert Martin,books,SKU-78069,39.52,19.94,2609,O'Reilly,14.81,2.3
-0c78970145e04c62895c823bf80053b8,Address Labels 300 Pack,office supplies,SKU-12180,135.73,87.41,218,Avery,13.15,3.3
-9cadc936123e4c2c853756c7c74071b3,Corn Flakes 500g,FOOD & GROCERY,SKU-92447,39.17,18.18,,Kellogg's,,2.3
-0ced9d64798a4dedbfa9d803afb0237c,Wooden Puzzle Set,TOYS,SKU-71814,222.06,81.87,1698,Melissa & Doug,9.62,4.8
-53b8f037a42b4eecab1532490e4c164a,Ultimate Compound 450ml,Auto,SKU-99226,278.85,148.63,2019,Meguiar's,18.84,4.1
-fe25372e36a34a99876c66c308b43bfa,Original Crisps 200g,food & grocery,SKU-55718,46.85,26.54,4697,Pringles,19.61,4.8
-51555b18d1934b2488c22666b29dcc86,Gentle Skin Cleanser,Beauty,SKU-55398,100.11,57.48,4412,Cetaphil,5.51,4.0
-5d6aa05a6f75478195cbf1666aeb223f,Car Interior Cleaner,Auto,SKU-40518,168.24,95.09,,Armor All,18.59,4.7
-53b4d82d8fea45339f6b61d6b60a6c0f,Squash Racket,Sporst,SKU-52096,38.98,22.63,1902,Head,18.74,1.7
-881882d698574cfbb4083127b48f1a43,Gaming Mouse,electronics,SKU-74930,1503.02,919.38,,Razer,2.24,2.1
-56caeea0ffa242ba925ebc1ce2a2064f,Freeze Dried Mango,Food & Grocrey,SKU-76088,11.24,4.31,3759,Trader Joe's,0.38,2.2
-c28604976dc748afb7318896845afe70,Intuos Drawing Tablet,Ofice Supplies,SKU-63148,104.5,39.29,1513,Wacom,,2.5
-23ef7995ef2747dcb12bfe306486d83c,Python Crash Course 3rd Edition,BOOKS,,41.98,23.42,968,Wiley,13.75,4.6
-25414e6ca92045c6a1cc6600cd663a9d,Deep Moisture Body Wash,BEAUTY,SKU-38947,24.36,9.65,4962,Dove,18.26,4.2
-57f8e71ef8e24972ad48791bd58d9dc6,Intuos Drawing Tablet,Office Supplies,SKU-78879,141.63,52.89,505,Wacom,4.12,1.7
-829ec889b6bc4513af8fa953282cb8f1,NBA Basketball,SPORTS,SKU-74071,260.07,154.12,4204,Spalding,11.22,
-e083a905b21642c1b7c59eb9d00e6f63,55-inch QLED TV,Electornics,SKU-85800,858.91,481.09,493,,,2.6
-4537bd8954364c73b238a761bd23895c,Elite 2.0 Blaster,toys,SKU-68790,272.49,126.08,4417,Nerf,2.46,2.6
-bb5e453420a346d7a62acbf8d5999e48,Bluetooth Speaker,Electronics,SKU-49107,1443.8,689.04,1881,JBL,5.59,
-c7cff9b08c2341399e955c29f4682192,1000 Piece Jigsaw Puzzle,Toys,SKU-41544,34.75,12.51,398,,8.84,4.0
-77509c2a2d854d7793b6dc1031207570,Hydro Boost Moisturiser,Beauti,SKU-85511,91.69,50.59,2472,Neutrogena,10.47,2.1
-a203a9aa887c49d9a349738c255b1c01,Espresso Machine,Home&Garden,SKU-65994,47.03,21.32,3122,Breville,8.38,2.5
-f38e6ba752474ef09b0d19bfa16a2380,Charge 6 Fitness Tracker,Sport,SKU-28920,458.21,237.68,4565,Fitbit,5.17,1.3
-f187859999054f34be521e1b1b950bfb,Multi-Use Spray 400ml,Automotve,SKU-16755,271.09,143.92,1541,WD-40,13.46,1.8
-be5e93ad5e2c4e49998dc413f6ca288c,Noise Cancelling Headphones,Electornics,SKU-25376,1513.56,944.96,1675,LG,6.5,2.9
-c58034eba6d649c3a499635d7efe3171,Fundamentals of Data Engineering,books,SKU-71080,59.02,28.97,1664,McGraw Hill,11.29,1.6
-75985c5fc43a4dcb869681dc046acdb2,Permanent Markers 24-Pack,office supplies,SKU-48691,67.97,31.53,4090,Sharpie,6.82,3.0
-e574cc4d84424bc2bee02d85aaedae47,Corn Flakes 500g,Food&Grocery,SKU-56160,36.57,18.16,4441,Kellogg's,10.53,1.3
-05d57bd63f7444b88bafcdf20d98ea80,Mechanical Keyboard,Electornics,SKU-92667,1420.19,500.96,3057,Logitech,18.68,
-bf5130f372d0477eab215d2a6bd6a610,Technic Formula 1 Car Set,Toys,SKU-79391,163.03,71.08,3527,LEGO,,1.6
-06a85b21e7e649b78c3e304b74f32007,Python Crash Course 3rd Edition,books,SKU-20357,29.1,15.12,1850,Wiley,1.7,
-d44753d5cb2c4c52a3accc11e88a487b,Wooden Puzzle Set,toys,SKU-17355,212.33,79.58,2713,Melissa & Doug,2.0,1.2
-52ce1e83610049b6bcc82b8afa861c7b,Scotch Tape 6-Roll Pack,Office Supply,SKU-16102,137.82,59.83,269,3M,0.41,1.6
-6132dad73749497cb333bb178eee9221,Men's Slim Fit Shirt,Clothng,SKU-83919,252.04,117.64,2717,Zara,15.83,1.3
-2c7410514b0d4cb1a1b545af9490f775,Men's Compression Top,Clothng,SKU-19963,233.0,148.29,,Under Armour,19.85,2.4
-a3e57859c3984987a2ce23b7e219c205,Lever Arch Files 10-Pack,office supplies,SKU-21232,,25.94,2195,Elba,12.71,
-a9e4b188859045e68340f56ce66bf544,Fusion5 Razor,Beautty,SKU-45358,17.65,8.46,4197,,,3.4
-cb6d52532365439a8c4e7cbb673ca47e,Pro-V Repair Shampoo,beauty,SKU-21101,86.12,55.79,4268,Pantene,2.86,
-53ee6f2be9984198886dd20f27884156,Baby Activity Gym,toys,SKU-20082,283.54,160.56,1601,Fisher-Price,0.23,4.4
-4a2862f11ed5450c831d3f2340b0fe70,Original Crisps 200g,food & grocery,SKU-95332,8.52,3.8,1645,Pringles,8.02,3.9
-e875f47cdda447649d55e48993855502,Forerunner 265 Watch,sports,SKU-46739,202.53,77.81,4851,Garmin,,3.9
-6aba83960eb440e1818756c8b2a4bd69,Gloss Bomb Lip Gloss,Beauti,SKU-19064,120.36,56.9,2480,Fenty Beauty,14.33,1.3
-d2810182dcf6467b82c237be10a84670,Wooden Puzzle Set,TOYS,SKU-64827,238.25,109.08,4398,Melissa & Doug,2.28,3.7
-1f16d1b3e7094145b0ad1ee2e85c8375,Lever Arch Files 10-Pack,Ofice Supplies,SKU-94769,151.27,96.77,86,Elba,14.96,3.8
-bd881cb0aeaf4572813011e7c24a9e8d,Organic Vegetable Soup,Food&Grocery,SKU-87147,9.23,5.99,2420,Amy's,2.41,1.6
-6df1183ffda74e06a06a0bf000a9d7e4,Suspension Trainer Kit,sports,SKU-55652,224.69,125.61,2459,TRX,0.55,1.4
-3bf416473ead42b09ecc3d066ccd86d1,Suspension Trainer Kit,Sprots,SKU-82339,284.32,181.27,3318,TRX,13.18,3.9
-3bf73d60072c444f9755225c902397a9,Ultimate Garage Playset,Toys,SKU-38153,226.93,134.48,833,Hot Wheels,7.38,1.5
-59b79e0d9b7f460f9cc1bcff2c0e1365,Zero to One - Peter Thiel,books,SKU-90125,13.93,6.35,1413,Penguin,6.02,1.3
-dc18b207fedb49fd9e44f594f98393df,Fit Me Foundation,Beuty,SKU-58929,79.06,37.59,3143,Maybelline,10.79,4.7
-93aa687dc0934d728b7956cea76f46a9,Ruby Woo Lipstick,Beuty,SKU-51232,94.8,57.8,3969,MAC,19.28,3.0
-125c3ed540224782ac94986f9fddd566,Pike Place Ground Coffee 500g,Food & Grocrey,SKU-20835,40.19,,1841,Starbucks,9.2,4.1
-c9f1140ca2574b5d942788c7dfe6816f,Men's Slim Fit Shirt,CLOTHING,SKU-58085,229.46,132.63,1790,Zara,16.62,2.2
-773d5f2f0c3842bc9b1e76a3a61c2388,The Art of Statistics,Books,SKU-67549,14.09,8.36,4816,Wiley,12.24,3.5
-63dc8095b4a54b93bfd5acad6fd999e5,20000mAh Power Bank,Electronis,SKU-79767,1086.75,485.88,2370,Anker,10.34,4.3
-09f964147e5a4308b67ba4a9a1f4f69b,Jenga Classic Game,Toys,SKU-46349,42.42,25.87,2638,Hasbro,13.56,3.3
-b43680a8c90d4e07aadbd3459fce75fb,Tomato Ketchup 700ml,Food&Grocery,SKU-22202,37.98,21.21,3724,Heinz,0.15,3.9
-cf5ec92ea24a4e59888454dade191eb3,The Art of Statistics,Books,SKU-80048,58.33,34.85,2644,Wiley,11.6,2.9
-3f5be6b159984ebb8b3224d7a1af8ab6,65-inch 4K OLED TV,Electronics,SKU-92074,929.96,360.15,3615,Sony,8.61,4.6
-e81acb848f844845847d9675151db38f,Fit Me Foundation,Beauti,SKU-57242,58.91,36.59,3246,Maybelline,15.13,
-3ebea8021a79487f9ad9cb86c6e3aaf2,Men's 501 Jeans,CLOTHING,SKU-39647,139.06,49.01,987,Levi's,,2.5
-24621bc9d147482488d5ca7c000afce8,Designing Data-Intensive Applications,Bookss,SKU-27973,50.29,30.8,1170,O'Reilly,12.25,2.4
-b4a993fa5a194a58846e9978288150b1,1000 Piece Jigsaw Puzzle,Toy's,SKU-67984,30.56,11.62,4829,Ravensburger,8.64,2.0
-2e45e68f41984621be1796a69088c702,Printer Paper A4 500 Sheets,Ofice Supplies,SKU-89638,188.42,67.46,2471,HP,3.85,3.6
-40be057afeb6477abf14f800d595bf74,40oz Water Bottle,sports,SKU-24777,322.65,119.8,98,Yeti,2.73,3.3
-1c6b459c4c404b7e9050dca5a6a693b7,Organic Vegetable Soup,Food & Grocery,SKU-12187,2.65,1.1,3260,Amy's,10.07,
-24cba780ec19442c9a05b3c425541ee7,Classic Ruled Notebook,Office Supply,SKU-20957,103.72,42.62,4394,Moleskine,15.29,3.6
-eccff0c724ee4632bc01913b059b09a2,Air Zoom Running Shoes,Sprots,SKU-21300,66.82,,1438,Nike,14.06,4.8
-32235ef327e14690b3e557749b929a83,Ruby Woo Lipstick,Beautty,SKU-26637,131.64,75.02,240,MAC,10.52,4.9
-20da245066794a39b9d314129eb303d9,Ultimate Compound 450ml,Automotive,SKU-75484,70.91,28.16,4701,Meguiar's,,
-04ba3e1b5f76440599b1ca9460bb9e95,Thinking Fast and Slow - Kahneman,Boks,SKU-33456,52.58,27.12,3435,Penguin,18.33,4.3
-63a2a9123dd9482b96e27ccc94fe4d68,MacBook Pro 14-inch,Electornics,SKU-77603,1909.07,707.65,2312,Apple,1.82,2.5
-a321a575d7154512bfd049bfe8d9155b,Label Maker PT-D210,office supplies,SKU-58270,100.18,58.28,4477,Brother,0.23,1.9
-9099c6bbf7e84168ba2edc18380ea361,27-inch Monitor,Electronics,SKU-96154,1481.39,655.15,1951,Dell,19.45,
-d2c0a41d72b34ac7b34c06e281a99909,Jump Starter 1000A,Auto,SKU-58823,300.41,157.48,3230,Stanley,8.76,1.9
-1c77c3400bdf4eff876df57e85c4cea9,Kinetic Sand Beach Set,Toy's,SKU-52762,85.22,31.74,4789,Spin Master,9.05,1.5
-b074c546027c40f7b618faf0113a051c,Excellence Dark Chocolate 70%,food & grocery,SKU-44735,6.33,3.75,4942,Lindt,,2.0
-52e6a3c28b3e4b879db47b2619cbfbcb,Regenerist Eye Cream,Beuty,SKU-14073,128.91,66.62,775,Olay,,4.3
-b99cf7f200f4463aad2950538786c5b5,Elite 2.0 Blaster,Toy's,SKU-92614,29.78,15.66,,,18.06,1.5
-fbaf19a966f5496da52e1f84e02b93d9,The Lean Startup - Eric Ries,Books,SKU-70423,56.04,26.9,,HarperCollins,3.54,1.7
-fe3a4d7acb1d4db4b0811680a886089f,20000mAh Power Bank,ELECTRONICS,SKU-90868,604.3,286.2,499,Anker,8.44,4.2
-50de85ffba334ab7b659c6fe4515c7e9,Windshield Water Repellent,Automotive,SKU-60134,146.84,75.38,4633,Rain-X,3.68,1.9
-f3e17d5099f949b59094db9f8dc3ee96,Bluetooth Speaker,electronics,SKU-79393,1176.29,493.84,2030,JBL,16.34,1.2
+553f56509bef4d0dbd03a5a4d64e3866,Address Labels 300 Pack,office supplies,SKU-50251,198.15,122.52,1573,,9.42,4.3
+4b928157e41d47dca7958e4f3d4fdc5b,Rolled Oats 1kg,Food and Grocery,SKU-92630,29.9,10.68,3069,,,1.2
+9a36fa0a10c64d09a6f1517dec1709af,Trail Running Vest,Sprots,SKU-39268,472.9,,2671,Patagonia,2.43,4.2
+2df3527c7bce4dc383e5bf085cccd15c,DriveSmart 76 GPS,AUTOMOTIVE,,325.18,141.49,2080,Garmin,9.06,3.5
+61c4424dd3464e4180e02b416438fc25,Car Interior Cleaner,Automative,SKU-70001,356.88,143.78,784,Armor All,6.13,4.8
+1d7fea55f24747aabc069f7e91f099e2,Men's Compression Top,Clothng,SKU-13811,161.46,77.05,3481,Under Armour,1.31,1.8
+d54d7606d1c64a6293d375865acf6e3e,Cycling Shoes,Sports,SKU-24966,369.74,148.22,3,Peloton,10.08,4.1
+71120dcbb4bb41bfab9703522a6feeea,Smart Thermostat,Home & Garden,SKU-44543,53.62,25.2,2064,Nest,5.5,1.5
+44c5819d7e6546a39fd58030772cc54e,Men's Running Shorts,CLOTHING,SKU-27865,288.73,106.03,2006,Nike,14.36,2.3
+92f866b30eba4ae48c9df17fcd2c510e,Printer Paper A4 500 Sheets,Office Suppleis,SKU-71425,53.98,27.24,3660,HP,10.99,1.1
+c8615611dad0460b9201027649beb48d,DriveSmart 76 GPS,Automotive,SKU-79827,48.04,23.03,4574,Garmin,2.57,2.1
+35fa2656ba3847d6aec83ac81aa667a3,Revitalift Face Serum,Beauti,SKU-61108,62.47,38.0,3576,L'Oreal,14.28,3.9
+783adc98addc44b5bbb5c1e0b167e49e,Wiper Blades Front Pair,Automotve,SKU-96683,285.63,129.91,2642,Bosch,8.77,4.8
+b23b4701cac045a9bde85d28bf56a1d2,Air Fryer XL,Home and Garden,SKU-64204,145.79,67.78,289,Philips,2.47,3.7
+a632c3b7c6a1415d8aebda5c377f317c,Pike Place Ground Coffee 500g,Food & Grocery,SKU-99323,30.69,18.5,1078,Starbucks,5.11,3.4
+bee33884e5964318bf054fe6ea2c7edc,LaserJet Printer,electronics,SKU-52119,1037.34,610.02,2227,,9.53,
+f4df567cfce447c19dd38c251ef51842,Monopoly Classic Board Game,Toys,SKU-27928,137.94,88.85,,Hasbro,13.71,1.5
+65d7e1566d2540eaaec7b9434ac6e5bb,Car Battery 60Ah,Automotve,SKU-31399,318.9,146.16,2042,Duracell,4.24,3.8
+b9b7d4cb15da4eb78853be4ddb0e2730,Competition Swimsuit,Sport,SKU-37323,276.84,,3618,Speedo,5.4,
+b29c4ebbbeeb4aaf8b4f869d81838802,Women's Sports Bra,Clotheing,,11.4,5.63,2508,Puma,11.89,2.4
+c3357976e9c149cfbdcc33fa1b3f4b3b,Car Interior Cleaner,automotive,SKU-23461,168.16,67.22,3940,Armor All,14.85,2.8
+8a4d1da485644b7f84b372c4d332ee26,MacBook Pro 14-inch,Electronis,SKU-48123,1391.84,570.1,2053,Apple,16.9,1.9
+9593c3f4e73c426bb154185bc281cb64,Air Zoom Running Shoes,sports,SKU-45668,303.2,193.21,2297,,0.53,3.2
+68e45a40caa14d23a29abaf0c4194fd1,Cycling Shoes,Sporst,SKU-33481,485.37,205.58,2886,Peloton,3.8,3.2
+7f85093b79d34200a624962e1aa0df9d,DriveSmart 76 GPS,AUTOMOTIVE,SKU-70193,373.93,152.89,1835,Garmin,16.17,3.8
+d3d66b59567845808f184f86cee0af92,Whole Milk 1 Gallon,Food&Grocery,SKU-59556,26.96,12.41,4512,Organic Valley,7.82,1.8
+30c7b8d742dd4f019aeb0ef2db7b3a36,Edge 5W-30 Engine Oil 5L,Automotve,SKU-87494,107.87,67.26,3096,Castrol,8.66,2.4
+c169fbc0fc5240ea8235673c196c149e,Ultimate Garage Playset,TOYS,SKU-40044,215.47,,3710,Hot Wheels,,1.8
+116e66236db84a1f95c478088d679ca7,Variety Nut Bars 12-Pack,food & grocery,SKU-28824,29.32,10.58,1409,KIND,16.93,2.5
+3fd1bc0e3b9e4e20ad53f68dbef27f5a,Waterproof Rain Jacket,Cloting,SKU-95699,107.02,65.6,276,,18.71,4.2
+6e773031a3124cbca7cd59807360ad10,Jenga Classic Game,Toy's,SKU-61944,202.53,103.73,1431,Hasbro,5.08,
+647bb4f191fc400f8e9d5e6a56ef4195,The Alchemist - Paulo Coelho,Bookss,SKU-13079,57.17,35.91,4979,Random House,,1.3
+3ad643ab309e45ef85fd32603b4dc15f,Ski Goggles,SPORTS,SKU-73949,458.79,183.49,738,Oakley,19.44,1.4
+6c27af4ab54848bca882e8ee2ceb2b37,Stand Mixer,Home & Gardn,SKU-21029,61.57,26.14,414,KitchenAid,4.11,4.4
+b6f352fb57b845ff81dbc6fabd39889d,Tomato Ketchup 700ml,FOOD & GROCERY,SKU-96327,28.46,16.03,2761,Heinz,10.9,1.0
+55f8c33f249349d09536824c7f2e2ab1,Women's Sports Bra,Clothng,SKU-99465,170.25,109.09,4961,Puma,6.69,
+60529b4f8cdf46e2829656134c9f988a,Air Zoom Running Shoes,SPORTS,SKU-31891,331.02,126.56,2612,Nike,0.61,1.8
+11274f4c3a1b4fd2aa825d91aa89e97f,Intuos Drawing Tablet,office supplies,SKU-54585,189.64,106.16,2729,Wacom,17.17,4.4
+767712d997bf4adf966aa6e87e02160e,Women's Yoga Pants,Clothing,SKU-25874,244.29,108.89,1592,Adidas,11.61,2.5
+dee59d9f15464a35afeb0407b880c4d8,Mechanical Keyboard,Elecronics,SKU-47905,526.39,292.57,3366,Logitech,11.15,3.7
+64edb89625e04e66aaf490484b61eb90,Smart Thermostat,home & garden,SKU-15393,331.87,205.6,2360,Nest,12.16,3.0
+51a502967b2145508ca9909b3075b09b,Roof Rack System,Automotive,SKU-37701,255.35,127.66,2485,Thule,1.92,1.5
+3734fae13d994111aca4bc7bf67c968a,Suspension Trainer Kit,Sports,SKU-11872,143.62,66.13,3285,TRX,13.29,4.3
+014b5963afdf408da1c8b7003e14816a,Organic Vegetable Soup,Food & Grocery,SKU-37884,46.41,23.8,1369,,,3.3
+40caa3bda08f478ab3db64733a4d31b1,Triplus Fineliner 20-Pack,OFFICE SUPPLIES,SKU-46936,177.95,87.01,4830,Staedtler,17.0,3.1
+05aedbcecb134ba38f96738d0d634223,Classic Ruled Notebook,office supplies,SKU-16107,46.05,19.52,3741,Moleskine,7.33,3.0
+622d3ded2752498491610e7815109a1a,Elite 2.0 Blaster,toys,SKU-30701,108.21,58.9,3173,Nerf,5.04,3.9
+dddaa4e8fcb74327bb5001cc7e0ca856,The Lean Startup - Eric Ries,Books,SKU-65746,9.09,4.66,2127,HarperCollins,5.34,
+616052a4ccb048d7846aa7493ce23b68,Competition Swimsuit,sports,SKU-53708,253.03,104.22,2575,Speedo,6.76,2.6
+deff3b6d343846929c9c1672a112a538,Deep Work - Cal Newport,Boks,,46.74,29.99,2588,,11.95,2.9
+81e4d22ab99d42c2af60d659a125c72c,Mario Kart Racing Set,Toyz,SKU-88660,252.77,101.56,3356,Nintendo,15.49,
+b4c3317eaaa84516bad80e418e15cf8a,Steam Mop,Home & Gardn,SKU-37796,682.08,324.44,1404,,14.61,
+b31d3e6569ed40359ffdfb023c3a1207,Golf Driver,SPORTS,SKU-36262,167.06,82.66,281,Callaway,2.36,4.9
+8ed7e78161bd49168da50e9ba416efd3,Permanent Markers 24-Pack,Office Supplies,,120.83,61.34,4562,Sharpie,3.52,2.6
+7704aa0395704bd999e16ac09b3606f6,Car Battery 60Ah,Automative,SKU-10371,200.52,73.69,1709,Duracell,9.39,3.8
+b7e41ce78e1c44589541dcff5e054913,Thinking Fast and Slow - Kahneman,BOOKS,SKU-29908,14.07,8.17,1678,Penguin,17.66,1.2
+4f82cee85ff04491b3dd66f27fe34e77,3-Step Skin Care Kit,Beauty,SKU-55209,63.76,25.16,4464,Clinique,13.05,3.9
+49bf22f4d7cf401e8c91fb252f2f0687,Mario Kart Racing Set,Toyz,SKU-67384,164.19,73.89,4728,Nintendo,12.0,
+121965e824de4f27a99b131eb73b7e53,Roof Rack System,Automative,SKU-51403,56.57,34.6,2119,Thule,,
+9edab021d15341d5acb9cda334dff767,Ski Goggles,SPORTS,SKU-21989,438.57,210.35,4162,Oakley,15.36,2.1
+65e04db29103447da8dd5589b669bf92,Men's Compression Top,CLOTHING,SKU-42727,167.0,85.03,2473,,12.64,
+f9ee28c37ab84899b66240e14770d454,Hedge Trimmer,Home & Gardn,SKU-47001,799.04,364.34,,Black+Decker,2.2,4.7
+66104ebca2c04da38107737efe3816f5,Atomic Habits - James Clear,Books,SKU-81414,50.09,,3425,Penguin,17.95,3.6
+a9a33fbe3db94706af7d5e3977baedc4,Deep Work - Cal Newport,Boks,SKU-44992,8.6,,602,HarperCollins,4.27,2.5
+4c9c23e13c724534ab431d0e58e8ddcd,Squash Racket,SPORTS,SKU-39310,156.49,55.35,3423,Head,9.43,3.4
+2c6aac0202c946bcb3d46966d921e056,MX Keys Wireless Keyboard,office supplies,SKU-68484,192.4,78.46,,Logitech,2.41,4.5
+681235f277fb425494a6178f91e6d93e,Women's Floral Dress,clothing,SKU-17027,180.46,104.16,4667,H&M,8.58,2.8
+5df60324c88f4f91803092d302748ee9,Jenga Classic Game,TOYS,SKU-64972,27.72,13.48,3053,Hasbro,14.14,4.8
+e83c5495504a44e69a695fecebd107a9,Espresso Machine,HOME & GARDEN,SKU-67796,50.35,21.84,1782,Breville,13.03,3.5
+cefce6b62e68450da761a0a95826c646,Pop! Marvel Collectible Figure,Tois,SKU-92445,8.08,4.35,1801,Funko,15.91,4.5
+d5e8f61c994a4057967ff25265f14292,Pike Place Ground Coffee 500g,FOOD & GROCERY,SKU-76679,35.21,13.6,4872,Starbucks,17.98,1.6
+ce18b0c186b84d7f9389e68a25345ec4,Forerunner 265 Watch,Sprots,SKU-66908,133.52,76.17,891,,5.77,3.9
+4dcbd968da13469b8af7b7210012ef20,Fusion5 Razor,beauty,SKU-11095,113.76,64.75,1833,Gillette,2.75,4.0
+4b202c0bb6e44c65963d07beb5d7590c,Coffee Maker 12-Cup,Home&Garden,SKU-40781,262.13,,56,Cuisinart,15.97,3.7
+8dd8cdd7628a41108371d5e8b4e48a2d,MacBook Pro 14-inch,Electornics,SKU-50908,1621.63,647.21,4616,Apple,19.42,2.6
+1ae8585aa63c4cf9a9becde9218acc22,Women's Sports Bra,Clotheing,SKU-52872,35.4,17.83,3677,Puma,14.26,1.8
+5aaa98fea496429ab59d16dfb339da04,The Art of Statistics,Books,SKU-21910,21.01,9.03,4785,Wiley,3.93,4.4
+7db47a90541c4a01b9dc686fedf23728,DSLR Camera 24MP,Electornics,SKU-20095,1638.08,897.9,2343,Canon,16.16,3.2
+6ddb2ed66e194fa4b819a78b35b77d98,Monopoly Classic Board Game,Toys,SKU-40529,53.65,23.6,2759,Hasbro,6.72,3.2
+48e046229f534f97adf1871f8d910b53,Excellence Dark Chocolate 70%,Food&Grocery,SKU-49998,42.89,19.73,715,Lindt,15.6,1.2
+47f2a21de53849f18c5d1eb3efae1523,Clean Code - Robert Martin,BOOKS,SKU-83692,53.22,30.23,3621,O'Reilly,,1.2
+4cf29c80a27e48dc8f0b7ab19149d752,Windshield Water Repellent,Automotve,SKU-86170,131.99,,1253,Rain-X,11.09,
+fd78ccc686304644a7e26ca5e62cf6f8,Revitalift Face Serum,Beautty,SKU-75346,141.52,86.91,4058,L'Oreal,1.38,1.2
+0713fb279cff419a8020dd21789adf7d,Trail Running Vest,Sport,SKU-30260,349.99,170.99,1464,Patagonia,11.04,2.3
+43334471b223484ca64faa38d469e16d,CrossClimate 225/45R17 Tyre,Auto,SKU-98039,61.94,28.7,,Michelin,1.39,1.8
+a76bba03d7a14e0bb9287674c1dac17b,Barbie Dreamhouse,Toys,SKU-66369,255.22,120.35,158,,1.67,2.7
+07a4142f45c54b159303e2566fdd5ace,Winter Jacket,Cloting,SKU-29500,209.71,83.96,1286,North Face,0.36,2.5
+96172cd0744440b38343adaeed299d45,Permanent Markers 24-Pack,Office Suppleis,SKU-75226,185.25,96.5,2052,Sharpie,14.59,2.4
+944ed8efd45247ae93213c7a1c4423c1,Designing Data-Intensive Applications,Book,SKU-25378,53.95,21.6,800,O'Reilly,7.22,3.9
+a714d46811b44701b97e0e273d93837a,Elite 2.0 Blaster,Toyz,SKU-73476,78.32,37.77,1197,Nerf,6.54,2.3
+9f0249ff2c9342bebfc03bb006c0811e,CrossClimate 225/45R17 Tyre,Automative,SKU-21999,65.28,39.88,4212,Michelin,4.61,2.2
+154cb7b365f14015b2f447498a841207,Forerunner 265 Watch,Sporst,SKU-87740,81.68,50.19,2472,Garmin,12.82,1.2
+2f2a3eb792184a96a13e85fff036f689,40oz Water Bottle,Sporst,SKU-74043,380.68,,1878,Yeti,12.95,1.9
+6e3c5a47af5d4eb4a3ad870da2b362fa,Women's Hoodie,CLOTHING,SKU-94693,25.99,14.87,4338,Gap,9.43,
+6bed9310977f4907b0e406d4aa6e9f29,Heavy Duty Stapler,Office Suppleis,SKU-16256,130.77,48.99,1053,Swingline,14.33,1.8
+a443d59d0c2a42968694579ee5523b8b,Intuos Drawing Tablet,Office Supply,SKU-16851,118.41,,4752,Wacom,2.9,3.1
+55536dfbe7874652a1b9a80eedccc70d,Hybrid Solutions Car Wax,Automative,SKU-26347,68.91,37.89,2496,Turtle Wax,11.7,1.5
+911e8b0a043a477c9ffe28dbae86a8f4,Fruit & Nut Bar 16-Pack,Food & Grocery,SKU-87321,41.19,15.73,2238,Larabar,0.82,1.3
+3e780b293da44affb30e21cd41ff9830,MX Keys Wireless Keyboard,Office Supply,SKU-31278,151.44,83.1,4803,Logitech,14.56,3.1
+178a237acea2488f907cb4eae1f08c90,Address Labels 300 Pack,OFFICE SUPPLIES,SKU-52189,199.28,103.83,4286,Avery,8.01,2.4
+21b034f1de0d4e28ab212975ec84bc22,Sapiens - Yuval Noah Harari,Books,SKU-92367,45.82,25.71,607,Simon & Schuster,1.16,3.7
+73d5c6b70978409f887315d4549281dd,Men's 501 Jeans,Clotheing,SKU-12184,197.14,103.45,,Levi's,1.04,2.3
+41981559aada4784bf8260353c516791,Triplus Fineliner 20-Pack,Office Supply,SKU-28817,11.02,4.04,4435,Staedtler,13.25,
+ee321421e22647f887f72ab55bff2018,1000 Piece Jigsaw Puzzle,toys,SKU-18285,292.46,176.83,,Ravensburger,9.93,3.8
+3ba1883ae9a14e3db77f462d585ecebd,Corn Flakes 500g,Food&Grocery,SKU-11982,49.19,18.09,573,Kellogg's,11.87,3.7
+81a26b43df3c4a6b833057f3188b4d5f,Suspension Trainer Kit,sports,SKU-75830,121.97,75.25,2187,TRX,11.71,1.4
+54ff0684b5fd49d4ae1941e764440d7d,Whole Milk 1 Gallon,Food & Grocrey,SKU-13303,46.96,22.12,4136,Organic Valley,1.31,1.2
+3a256de89daf4d939cbd65665b8f4c24,Cycling Shoes,Sprots,SKU-34364,198.2,87.46,3023,Peloton,2.2,1.8
+c1969862f2b14c9493e4e79c0029e0a5,DSLR Camera 24MP,ELECTRONICS,SKU-39398,1333.91,724.55,1775,Canon,9.37,2.7
+042d57f56e8b4273b7e6aadd3901dc78,55-inch QLED TV,electronics,SKU-85390,835.95,409.84,2046,Samsung,16.45,1.9
+b3de2feab6444acbafcf6c04ab0f8a06,Gentle Skin Cleanser,Beautty,SKU-78763,56.24,27.89,1057,Cetaphil,9.37,2.8
+1115e35cc698405e8bc0890a3d18f67d,Mario Kart Racing Set,Toyz,SKU-85385,95.27,48.41,172,Nintendo,13.01,2.9
+484f0e555d264b9caaa1307dca7ac910,Car Interior Cleaner,Auto,SKU-77356,240.73,92.47,4123,Armor All,9.84,2.9
+9227135ef94549ab93c104aa1bea175f,Advanced Night Repair Serum,Beauty,SKU-45540,33.22,13.53,4964,Estee Lauder,6.86,4.6
+3c35eee4becd47e1aeeebd8c90605929,iPad Pro 12.9-inch,Electronis,SKU-45256,1208.34,722.76,9,Apple,18.13,1.1
+1348782611da4a558ea5d7f5520e21e3,G2 Gel Pens 12-Pack,Office Supplies,SKU-69723,167.85,68.22,1650,Pilot,1.13,1.2
+3dd0589402eb42b38760cdb59b69fea8,CrossClimate 225/45R17 Tyre,Automotve,SKU-86034,83.18,40.36,3430,Michelin,5.52,1.5
+ddcd36fc4cde4148a33aa02957abd01e,V15 Cordless Vacuum,Home & Garden,SKU-19464,624.27,223.51,2467,Dyson,9.82,
+5d49fad67a8f4aada9fd26ffe6ab793a,iPad Pro 12.9-inch,electronics,SKU-39180,384.62,140.15,1624,Apple,14.79,4.6
+aacc4d1089c14cb1a8cc0ee751ee7e3a,Kinetic Sand Beach Set,Toys,SKU-45535,217.98,105.38,3709,,15.18,4.2
+d8d157f4d07f4f159a318e44a10f897b,Energy Bar Variety 12-Pack,Food&Grocery,SKU-16551,20.92,8.24,4764,Clif Bar,5.86,3.6
+b7ec2ca844f540f6b55e9451d5febdb4,Ultimate Garage Playset,TOYS,SKU-24394,261.59,153.4,2841,Hot Wheels,1.19,2.3
+7401ed39aca74789a5a52b9db3447700,Pop! Marvel Collectible Figure,Toy's,SKU-67548,184.09,82.58,4661,Funko,4.46,4.7
+f95ec2e438ae440d92e4501ad38e9ef2,Python Crash Course 3rd Edition,Book,SKU-82634,11.95,6.32,4967,Wiley,13.41,3.3
+42689ecbb44543729662f1348ee13e95,Baby Activity Gym,toys,SKU-15213,74.4,33.19,56,Fisher-Price,17.93,2.5
+013e2d9ae9684c69816508d9ec0dce3c,Jenga Classic Game,Toys,SKU-71892,295.71,139.01,418,Hasbro,,2.2
+a99ff02dbc394083952cf6ce2537d8ab,Cycling Shoes,Sport,SKU-12041,259.32,146.04,3987,Peloton,2.12,3.3
+e656336d56684930afe2434e8af90f5d,Charge 6 Fitness Tracker,Sport,SKU-94233,24.99,9.0,2522,Fitbit,8.08,3.5
+7861faec84fc427698ac26d854ea96f4,DR900X Dash Cam 4K,Automotve,SKU-72363,30.74,12.25,487,BlackVue,10.27,
+239402c1b5764ee49a54573e77f27347,Hydro Boost Moisturiser,Beauty,SKU-65098,89.84,53.26,3076,Neutrogena,1.94,1.1
+0ec97f24338548fc9ec74252a23df3be,Multi-Use Spray 400ml,Automotive,SKU-25415,90.13,53.14,1437,WD-40,7.54,3.4
+94febfe1206a4c289e410795645eee6c,Windshield Water Repellent,Auto,SKU-88985,391.64,177.58,3928,Rain-X,13.6,3.6
+a0e89d4530d943949b9739e3387116f4,Multi-Use Spray 400ml,Auto,SKU-35920,202.62,,,WD-40,16.64,2.4
+ff0584430240497d896b7b2422c8b9f1,Star Wars Millennium Falcon,Toys,SKU-69802,6.47,3.96,2338,LEGO,,4.4
+fc09e7da41aa4d1ab557fb313a6e8c9c,Kids Learning Tablet,Tois,SKU-48235,84.44,44.76,2264,VTech,3.89,
+0e0eb58a10464624aa33d2dc5e6625ee,Noise Cancelling Headphones,Electronis,SKU-40301,837.4,367.4,1381,LG,18.02,2.8
+8e24523718a04e8c915ec4b760897c28,Label Maker PT-D210,office supplies,SKU-59012,98.41,55.84,4384,Brother,16.54,2.3
+810d4f3fb93249fd9745eb078e1e69f0,Hydro Boost Moisturiser,Beuty,SKU-69000,89.24,47.04,4290,Neutrogena,1.31,2.2
+a57846e08882479ea4474818c6009621,Air Fryer XL,Home & Gardn,SKU-87397,793.96,440.98,4188,Philips,8.43,1.7
+603469acd9754177b2c2ed0b3cb700ee,Coffee Maker 12-Cup,Home&Garden,SKU-85817,310.92,183.13,1963,Cuisinart,11.98,2.3
+27d9c5b1dac244be8e7c75c8b3b3314e,Kids Learning Tablet,toys,SKU-29108,236.43,147.85,267,VTech,3.74,
+b68fec90d95a4f9484e9fe1dfa918b48,Mountain Bike Helmet,Sprots,SKU-87312,51.93,27.48,2928,Decathlon,9.06,4.4
+8a94bfdf1ef04213924c6cc9dca46b43,Suspension Trainer Kit,Sporst,SKU-60504,499.88,,2517,TRX,15.36,
+4d82461ed4da44f8b117660566b4c6a1,Smart Thermostat,Home and Garden,SKU-90861,638.46,305.7,2338,Nest,16.6,3.5
+449dc7d8f46d41679baa0c880cb30a52,Jenga Classic Game,TOYS,,220.53,103.1,2442,Hasbro,9.68,1.1
+145c7a0e811f47e7878abbf3b4d0b70f,Nescafe Gold 200g,Food & Grocery,SKU-58144,9.97,4.14,4624,Nestle,0.22,4.3
+1f2f3bcc55dc440484ac442d5c1c8379,Coffee Maker 12-Cup,HOME & GARDEN,SKU-29763,355.13,170.49,1247,Cuisinart,,1.3
+cb5caae39050434f87d2ef0c1fbd2fcd,Atomic Habits - James Clear,Boks,SKU-95251,55.58,20.54,2517,Penguin,2.87,2.9
+d6ea600027724dedb66f589d9d12937d,Sapiens - Yuval Noah Harari,Bookss,SKU-64386,38.29,14.95,4397,,5.07,2.4
+b806756b583a4cbfa2b9a7ac3afe47b1,Gentle Skin Cleanser,Beauty,SKU-29082,11.64,7.41,1865,Cetaphil,1.6,1.9
+19f4743a5c2244cfa5e123143cbf36c0,The Pragmatic Programmer,Boks,SKU-61654,10.46,5.69,2923,Random House,11.97,1.3
+e2c983fdd42d4a2fa8d34f342cdc9653,Ultimate Garage Playset,TOYS,SKU-48080,66.21,38.64,4498,Hot Wheels,6.06,4.6
+9ba07689e517451090f558bf4dd96463,Roomba Robot Vacuum,Home & Garden,SKU-51834,133.02,,3806,iRobot,1.43,2.9
+259400c4e4874c768125c59c7d9efde2,Charcoal Grill,HOME & GARDEN,SKU-50028,161.83,102.11,3852,,16.35,4.1
+0c2fea18a9e249c5bd3fbdaf0af27368,Almond Flour 1kg,Food & Grocery,SKU-97137,35.61,21.44,505,Bob's Red Mill,9.95,3.5
+d598bdc242f947e483afcc17c714f00e,Revitalift Face Serum,beauty,SKU-49614,132.58,85.39,4824,L'Oreal,,1.2
+b9f507a5ad7144dd9e22a59c55b3d1dc,Clean Code - Robert Martin,Books,SKU-52988,53.55,33.91,465,O'Reilly,11.17,
+3c8ba22a65b646aca04b8c9dd3c61e37,Polo Shirt,Clothng,SKU-66907,267.75,112.69,,Ralph Lauren,11.41,2.3
+0ac63fb2ef7745bea5260c69107f077a,Regenerist Eye Cream,Beauty,SKU-63109,66.08,30.89,3420,Olay,6.7,
+56a0416b221c47fbae06aad6f6164df2,55-inch QLED TV,ELECTRONICS,SKU-42130,1094.56,519.06,,Samsung,12.98,3.4
+a913e2dd44694665a82e69a5a86a3072,Scotch Tape 6-Roll Pack,office supplies,SKU-98250,44.56,21.2,1699,3M,19.63,2.3
+4e13a478b40d4c638c333feaeaf8f9e4,PM Facial Moisturising Lotion,beauty,SKU-63035,119.7,62.52,1649,,9.47,2.7
+01214d0f76a3472884dd55c9ccbe5c02,Smart Thermostat,Home & Gardn,SKU-20018,469.17,247.94,4319,Nest,19.4,1.1
+aa7c0d784a7a4351b20e9995e6c3555c,Thinking Fast and Slow - Kahneman,BOOKS,SKU-78567,55.7,22.21,,,6.52,2.6
+57ff014db42243f68a08bddbaeba15a2,Air Fryer XL,Home & Gardn,SKU-58155,553.28,216.66,3136,Philips,2.57,2.4
+05c42ab2e798486f8a9ee5a59f2a719a,Python Crash Course 3rd Edition,BOOKS,,12.2,,4465,,4.6,3.0
+894d481555514d96b23d2f6043fa6b1b,LaserJet Printer,Electornics,SKU-43456,619.59,377.02,1031,HP,18.53,4.6
+17fcd5388467474d99cd2ffcd80adf77,Men's 501 Jeans,clothing,SKU-73126,94.99,53.37,4688,Levi's,14.08,2.3
+9f9813dae65549819c3fc1664f44b5f4,Charcoal Grill,Home&Garden,SKU-21256,374.36,236.87,3660,Weber,2.52,1.6
+d15dfe085715472f9852c9dfab8d435d,Tennis Racket Pro,sports,SKU-29057,50.69,30.81,3625,Wilson,12.53,2.9
+51a1504091f44b089a8526e56d6f7091,Mountain Bike Helmet,sports,SKU-15332,285.15,136.34,3965,Decathlon,11.54,1.3
+b286424a8de442ac8e990c1dd47200aa,Regenerist Eye Cream,Beauty,SKU-36519,60.78,32.54,4217,Olay,17.17,3.3
+b6845c17e267420a949a820b0fb3b58e,Mechanical Keyboard,electronics,SKU-14290,830.67,403.32,2539,Logitech,17.38,3.1
+99d662c040064d2eb18cad1d7d7c5065,65-inch 4K OLED TV,Elecronics,SKU-92306,760.43,366.9,,Sony,1.51,1.9
+447a2bbf4c44412fbe4dfcea2d2a3e38,Forerunner 265 Watch,Sports,SKU-16519,491.23,252.38,1868,Garmin,9.43,
+5031fcd8d537438d94624e1139831bc4,Baby Activity Gym,Tois,SKU-47161,173.82,66.99,1041,Fisher-Price,3.99,4.8
+fa0926d2a2934901bdfec162f88a7c64,Fusion5 Razor,Beauty,SKU-62954,84.75,54.91,1045,Gillette,12.86,
+c09d2d542b664efd940bcc215057d7e1,Pro-V Repair Shampoo,Beuty,SKU-87323,75.7,28.5,3798,Pantene,17.65,1.9
+07675eaa47d9429baa2379332216f440,Monopoly Classic Board Game,Tois,SKU-33681,262.39,108.29,2009,Hasbro,18.61,1.5
+04ba16e7833f40aea79ec3460225e6db,Men's Slim Fit Shirt,Clothng,SKU-14109,103.01,54.62,4273,Zara,4.82,4.5
+e41ff677a37b4ad08f3f3e35c954b0ab,Zero to One - Peter Thiel,books,SKU-37958,39.9,16.26,2669,Penguin,17.44,
+c5768c4233b0488a99a30dec8c167908,Niacinamide 10% Serum,Beautty,,113.73,43.91,4845,The Ordinary,16.42,1.9
+42a76276000f42349de4d3998001ec07,Whole Milk 1 Gallon,food & grocery,SKU-83679,37.45,21.67,2963,Organic Valley,2.1,1.4
+f80b5c978a69491884e896e9395927ff,Tennis Racket Pro,sports,SKU-56088,491.0,286.22,2825,Wilson,,4.5
+9d4a15c2c7eb43e7ba1475ebc1cf4f7a,Heavy Duty Stapler,OFFICE SUPPLIES,SKU-21932,20.94,8.65,3586,Swingline,9.77,4.4
+fac4f235fe43456d98374b911aecd67d,Competition Swimsuit,Sport,SKU-34609,212.3,,149,Speedo,18.14,1.3
+4194341388ee43c9b9391f86b605f1f3,Gentle Skin Cleanser,beauty,SKU-55281,93.9,52.94,3733,,17.61,4.9
+2913483b5b694492a098e9c193534886,Label Maker PT-D210,OFFICE SUPPLIES,SKU-10328,110.3,44.65,1485,Brother,10.86,2.8
+6439ca893a7c448abce91d2236ff6133,Fruit & Nut Bar 16-Pack,Food&Grocery,SKU-27838,49.52,30.98,3629,Larabar,16.98,4.5
+d16f44a3e6d642fb95bd76ca523c6e85,1000 Piece Jigsaw Puzzle,TOYS,SKU-23184,181.4,99.12,2335,Ravensburger,4.85,
+e3259e0123c04bb0bfdaa45b4dc92530,Advanced Night Repair Serum,beauty,SKU-75110,45.15,26.04,1640,Estee Lauder,6.29,1.9
+6858f27511654d3d832b107939a73bfc,Galaxy S24 Ultra,Elecronics,SKU-32124,773.16,312.18,4069,Samsung,13.7,2.6
+c1e6fb6c53f94123a0026b511fc42ec4,Galaxy S24 Ultra,Electronis,SKU-70416,729.76,283.33,2489,Samsung,,2.9
+aa634c05f6a94d83a446391507176ac8,Python Crash Course 3rd Edition,books,SKU-75226,26.15,16.73,4890,Wiley,6.43,3.4
+3736a27d356949749121aa9107b30c30,Women's Hoodie,Clotheing,SKU-98110,152.76,92.99,4068,Gap,1.5,
+4cdc1c1488ff46d884f532f3a3465fb2,Golf Driver,Sprots,SKU-25010,494.27,253.24,3009,Callaway,0.46,2.2
+a900623ff9934f338cfc7960b0fdd274,Designing Data-Intensive Applications,Book,SKU-53906,15.51,9.21,2190,O'Reilly,19.5,4.8
+268c12216a5e4b0191d8731ebf76d0a6,MacBook Pro 14-inch,Electronis,SKU-68892,1555.9,577.84,1198,Apple,17.1,
+edbb16b12c4f4121a175b88376103356,Jenga Classic Game,Tois,SKU-57726,129.41,81.43,2714,Hasbro,16.4,1.4
+b36403dc56a541c896d0f35b13427d21,Pro-V Repair Shampoo,beauty,SKU-64928,65.0,29.49,4070,Pantene,1.95,4.2

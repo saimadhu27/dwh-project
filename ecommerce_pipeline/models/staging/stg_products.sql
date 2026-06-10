@@ -19,7 +19,7 @@ normalized_products as (
             when 'TOYS'             then 'Toys'
             when 'TOY''S'           then 'Toys'
             when 'TOYZ'             then 'Toys'
-            when 'TOIS'             then 'Toys'      -- new: found in products.csv
+            when 'TOIS'             then 'Toys'      
             when 'CLOTHING'         then 'Clothing'
             when 'CLOTING'          then 'Clothing'
             when 'CLOTHNG'          then 'Clothing'
@@ -39,7 +39,7 @@ normalized_products as (
             when 'BOOKS'            then 'Books'
             when 'BOKS'             then 'Books'
             when 'BOOKSS'           then 'Books'
-            when 'BOOK'             then 'Books'     -- new: found in products.csv
+            when 'BOOK'             then 'Books'    
             when 'HOME AND GARDEN'  then 'Home & Garden'
             when 'HOME & GARDEN'    then 'Home & Garden'
             when 'HOME&GARDEN'      then 'Home & Garden'
@@ -65,8 +65,7 @@ normalized_products as (
         weight_kg,
         avg_rating,
 
-        -- metadata flag
-        -- 6 rows have no SKU, 4 no price, 10 no cost (verified against products.csv)
+        -- metadata flags
         case
             when price is null then true
             when cost  is null then true

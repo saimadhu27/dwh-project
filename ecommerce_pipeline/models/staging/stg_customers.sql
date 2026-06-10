@@ -48,7 +48,19 @@ normalized_customers as (
         ) as signup_date,
         signup_date as signup_date_raw
     from raw_customers
+),
+
+
+deduped as (
+    select
+        *,
+        row_number() over (
+            partition by customer_id
+            order by customer_id
+        ) as row_num
+    from normalized_customers
 )
 
-select *
-from normalized_customers
+select * exclude (row_num)
+from deduped
+where row_num = 1

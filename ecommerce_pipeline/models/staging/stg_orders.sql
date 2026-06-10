@@ -5,6 +5,12 @@ with raw_orders as (
     from {{ ref('orders') }}
 ),
 
+deduped_orders as (
+    select *,
+        row_number() over (partition by order_id order by order_id) as row_num
+    from raw_orders
+),
+
 normalized_orders as (
     select
         order_id,
@@ -65,7 +71,8 @@ normalized_orders as (
             *,
             lower(trim(status)) as status_clean,
             lower(trim(channel)) as channel_clean
-        from raw_orders
+        from deduped_orders
+        where row_num = 1
     ) raw
 ),
 
