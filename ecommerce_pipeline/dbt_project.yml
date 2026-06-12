@@ -31,9 +31,18 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   ecommerce_pipeline:
-    # Config indicated by + and applies to all files under models/example/
+    staging:
+      +schema: STAGING
+      +materialized: view
+    marts:
+      +schema: MARTS
+      +materialized: table
     example:
       +materialized: view
+
+seeds:
+  ecommerce_pipeline:
+    +schema: RAW
 
 vars:
   'dbt_date:time_zone': 'America/Los_Angeles' # <-- Set to California (Pacific Time)
