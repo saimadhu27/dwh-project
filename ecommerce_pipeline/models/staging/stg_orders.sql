@@ -18,33 +18,33 @@ normalized_orders as (
         coalesce(
             try_cast(order_date as date),
             try_cast(order_date as timestamp)::date,
-            try_strptime(order_date, '%Y-%m-%dT%H:%M:%SZ'),
-            try_strptime(order_date, '%m/%d/%Y'),
-            try_strptime(order_date, '%d-%m-%Y'),  
-            try_strptime(order_date, '%m-%d-%Y'),
-            try_strptime(order_date, '%d %b %Y'),
-            try_strptime(order_date, '%d %B %Y'),
-            try_strptime(order_date, '%Y/%m/%d')
+            try_cast(try_strptime(order_date, '%Y-%m-%dT%H:%M:%SZ') as date),
+            try_cast(try_strptime(order_date, '%m/%d/%Y') as date),
+            try_cast(try_strptime(order_date, '%d-%m-%Y') as date),
+            try_cast(try_strptime(order_date, '%m-%d-%Y') as date),
+            try_cast(try_strptime(order_date, '%d %b %Y') as date),
+            try_cast(try_strptime(order_date, '%d %B %Y') as date),
+            try_cast(try_strptime(order_date, '%Y/%m/%d') as date)
         ) as order_date,
         coalesce(
             try_cast(ship_date as date),
             try_cast(ship_date as timestamp)::date,
-            try_cast(strptime(ship_date, '%m/%d/%Y') as date),
-            try_cast(strptime(ship_date, '%d-%m-%Y') as date),
-            try_cast(strptime(ship_date, '%d %b %Y') as date),
-            try_cast(strptime(ship_date, '%d %B %Y') as date),
-            try_cast(strptime(ship_date, '%m-%d-%Y') as date),
-            try_cast(strptime(ship_date, '%Y/%m/%d') as date)
+            try_cast(try_strptime(ship_date, '%m/%d/%Y') as date),
+            try_cast(try_strptime(ship_date, '%d-%m-%Y') as date),
+            try_cast(try_strptime(ship_date, '%d %b %Y') as date),
+            try_cast(try_strptime(ship_date, '%d %B %Y') as date),
+            try_cast(try_strptime(ship_date, '%m-%d-%Y') as date),
+            try_cast(try_strptime(ship_date, '%Y/%m/%d') as date)
         ) as ship_date,
         coalesce(
             try_cast(delivery_date as date),
             try_cast(delivery_date as timestamp)::date,
-            try_cast(strptime(delivery_date, '%m/%d/%Y') as date),
-            try_cast(strptime(delivery_date, '%d-%m-%Y') as date),
-            try_cast(strptime(delivery_date, '%d %b %Y') as date),
-            try_cast(strptime(delivery_date, '%d %B %Y') as date),
-            try_cast(strptime(delivery_date, '%m-%d-%Y') as date),
-            try_cast(strptime(delivery_date, '%Y/%m/%d') as date)
+            try_cast(try_strptime(delivery_date, '%m/%d/%Y') as date),
+            try_cast(try_strptime(delivery_date, '%d-%m-%Y') as date),
+            try_cast(try_strptime(delivery_date, '%d %b %Y') as date),
+            try_cast(try_strptime(delivery_date, '%d %B %Y') as date),
+            try_cast(try_strptime(delivery_date, '%m-%d-%Y') as date),
+            try_cast(try_strptime(delivery_date, '%Y/%m/%d') as date)
         ) as delivery_date,
         case
             when status_clean in ('pending', 'pendng') then 'pending'

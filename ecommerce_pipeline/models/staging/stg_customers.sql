@@ -39,12 +39,12 @@ normalized_customers as (
         coalesce(
             try_cast(signup_date as date),
             try_cast(signup_date as timestamp)::date,
-            try_cast(strptime(signup_date, '%m/%d/%Y') as date),
-            try_cast(strptime(signup_date, '%d-%m-%Y') as date),
-            try_cast(strptime(signup_date, '%d %b %Y') as date),
-            try_cast(strptime(signup_date, '%d %B %Y') as date),
-            try_cast(strptime(signup_date, '%m-%d-%Y') as date),
-            try_cast(strptime(signup_date, '%Y/%m/%d') as date)
+            try_cast(try_strptime(signup_date, '%m/%d/%Y') as date),
+            try_cast(try_strptime(signup_date, '%d-%m-%Y') as date),
+            try_cast(try_strptime(signup_date, '%d %b %Y') as date),
+            try_cast(try_strptime(signup_date, '%d %B %Y') as date),
+            try_cast(try_strptime(signup_date, '%m-%d-%Y') as date),
+            try_cast(try_strptime(signup_date, '%Y/%m/%d') as date)
         ) as signup_date,
         signup_date as signup_date_raw
     from raw_customers
