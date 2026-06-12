@@ -50,16 +50,15 @@ normalized_payments as (
         -- date standardization
         -- raw data has multiple formats:
         --   '28 Sep 2022', '2024-07-18T10:52:02Z', '10-01-2024', '2023/07/22', '02/22/2023'
-        -- DuckDB's try_strptime attempts each format and returns the first match
         coalesce(
-            try_strptime(payment_date, '%d %b %Y'),         -- '28 Sep 2022'
-            try_strptime(payment_date, '%Y-%m-%dT%H:%M:%SZ'),-- '2024-07-18T10:52:02Z'
-            try_strptime(payment_date, '%Y-%m-%d %H:%M:%S'), -- '2023-02-18 18:55:56'
-            try_strptime(payment_date, '%Y/%m/%d'),          -- '2023/07/22'
-            try_strptime(payment_date, '%d-%m-%Y'),          -- '18-05-2024'
-            try_strptime(payment_date, '%m/%d/%Y'),          -- '02/22/2023'
-            try_strptime(payment_date, '%Y-%m-%d')           -- fallback ISO
-        )::date as payment_date,
+            TRY_TO_DATE(payment_date, 'DD MON YYYY'),
+            TRY_TO_DATE(payment_date, 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+            TRY_TO_DATE(payment_date, 'YYYY-MM-DD HH24:MI:SS'),
+            TRY_TO_DATE(payment_date, 'YYYY/MM/DD'),
+            TRY_TO_DATE(payment_date, 'DD-MM-YYYY'),
+            TRY_TO_DATE(payment_date, 'MM/DD/YYYY'),
+            TRY_TO_DATE(payment_date)
+        ) as payment_date,
 
         payment_date as payment_date_raw,
 

@@ -16,35 +16,32 @@ normalized_orders as (
         order_id,
         customer_id,
         coalesce(
-            try_cast(order_date as date),
-            try_cast(order_date as timestamp)::date,
-            try_cast(try_strptime(order_date, '%Y-%m-%dT%H:%M:%SZ') as date),
-            try_cast(try_strptime(order_date, '%m/%d/%Y') as date),
-            try_cast(try_strptime(order_date, '%d-%m-%Y') as date),
-            try_cast(try_strptime(order_date, '%m-%d-%Y') as date),
-            try_cast(try_strptime(order_date, '%d %b %Y') as date),
-            try_cast(try_strptime(order_date, '%d %B %Y') as date),
-            try_cast(try_strptime(order_date, '%Y/%m/%d') as date)
+            TRY_TO_DATE(order_date),
+            TRY_TO_DATE(order_date, 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+            TRY_TO_DATE(order_date, 'MM/DD/YYYY'),
+            TRY_TO_DATE(order_date, 'DD-MM-YYYY'),
+            TRY_TO_DATE(order_date, 'MM-DD-YYYY'),
+            TRY_TO_DATE(order_date, 'DD MON YYYY'),
+            TRY_TO_DATE(order_date, 'DD MMMM YYYY'),
+            TRY_TO_DATE(order_date, 'YYYY/MM/DD')
         ) as order_date,
         coalesce(
-            try_cast(ship_date as date),
-            try_cast(ship_date as timestamp)::date,
-            try_cast(try_strptime(ship_date, '%m/%d/%Y') as date),
-            try_cast(try_strptime(ship_date, '%d-%m-%Y') as date),
-            try_cast(try_strptime(ship_date, '%d %b %Y') as date),
-            try_cast(try_strptime(ship_date, '%d %B %Y') as date),
-            try_cast(try_strptime(ship_date, '%m-%d-%Y') as date),
-            try_cast(try_strptime(ship_date, '%Y/%m/%d') as date)
+            TRY_TO_DATE(ship_date),
+            TRY_TO_DATE(ship_date, 'MM/DD/YYYY'),
+            TRY_TO_DATE(ship_date, 'DD-MM-YYYY'),
+            TRY_TO_DATE(ship_date, 'DD MON YYYY'),
+            TRY_TO_DATE(ship_date, 'DD MMMM YYYY'),
+            TRY_TO_DATE(ship_date, 'MM-DD-YYYY'),
+            TRY_TO_DATE(ship_date, 'YYYY/MM/DD')
         ) as ship_date,
         coalesce(
-            try_cast(delivery_date as date),
-            try_cast(delivery_date as timestamp)::date,
-            try_cast(try_strptime(delivery_date, '%m/%d/%Y') as date),
-            try_cast(try_strptime(delivery_date, '%d-%m-%Y') as date),
-            try_cast(try_strptime(delivery_date, '%d %b %Y') as date),
-            try_cast(try_strptime(delivery_date, '%d %B %Y') as date),
-            try_cast(try_strptime(delivery_date, '%m-%d-%Y') as date),
-            try_cast(try_strptime(delivery_date, '%Y/%m/%d') as date)
+            TRY_TO_DATE(delivery_date),
+            TRY_TO_DATE(delivery_date, 'MM/DD/YYYY'),
+            TRY_TO_DATE(delivery_date, 'DD-MM-YYYY'),
+            TRY_TO_DATE(delivery_date, 'DD MON YYYY'),
+            TRY_TO_DATE(delivery_date, 'DD MMMM YYYY'),
+            TRY_TO_DATE(delivery_date, 'MM-DD-YYYY'),
+            TRY_TO_DATE(delivery_date, 'YYYY/MM/DD')
         ) as delivery_date,
         case
             when status_clean in ('pending', 'pendng') then 'pending'
@@ -88,11 +85,13 @@ final_orders as (
         discount_amount,
         order_total,
         case
-            when order_date is not null and ship_date is not null then cast(ship_date - order_date as integer)
+            when order_date is not null and ship_date is not null
+                then DATEDIFF('day', order_date, ship_date)
             else null
         end as days_to_ship,
         case
-            when ship_date is not null and delivery_date is not null then cast(delivery_date - ship_date as integer)
+            when ship_date is not null and delivery_date is not null
+                then DATEDIFF('day', ship_date, delivery_date)
             else null
         end as days_to_delivery
     from normalized_orders

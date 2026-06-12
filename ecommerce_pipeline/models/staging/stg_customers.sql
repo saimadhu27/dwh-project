@@ -7,10 +7,10 @@ with raw_customers as (
 
 
 normalized_customers as (
-    select 
+    select
         customer_id,
-        UPPER(LEFT(first_name, 1)) || LOWER(SUBSTRING(first_name, 2, LEN(first_name))) as first_name,
-        UPPER(LEFT(last_name, 1))  || LOWER(SUBSTRING(last_name, 2, LEN(last_name)))   as last_name,
+        UPPER(LEFT(first_name, 1)) || LOWER(SUBSTRING(first_name, 2, LENGTH(first_name))) as first_name,
+        UPPER(LEFT(last_name, 1))  || LOWER(SUBSTRING(last_name, 2, LENGTH(last_name)))   as last_name,
         email,
         phone,
         city,
@@ -37,14 +37,13 @@ normalized_customers as (
         END AS state,
         zip_code,
         coalesce(
-            try_cast(signup_date as date),
-            try_cast(signup_date as timestamp)::date,
-            try_cast(try_strptime(signup_date, '%m/%d/%Y') as date),
-            try_cast(try_strptime(signup_date, '%d-%m-%Y') as date),
-            try_cast(try_strptime(signup_date, '%d %b %Y') as date),
-            try_cast(try_strptime(signup_date, '%d %B %Y') as date),
-            try_cast(try_strptime(signup_date, '%m-%d-%Y') as date),
-            try_cast(try_strptime(signup_date, '%Y/%m/%d') as date)
+            TRY_TO_DATE(signup_date),
+            TRY_TO_DATE(signup_date, 'MM/DD/YYYY'),
+            TRY_TO_DATE(signup_date, 'DD-MM-YYYY'),
+            TRY_TO_DATE(signup_date, 'DD MON YYYY'),
+            TRY_TO_DATE(signup_date, 'DD MMMM YYYY'),
+            TRY_TO_DATE(signup_date, 'MM-DD-YYYY'),
+            TRY_TO_DATE(signup_date, 'YYYY/MM/DD')
         ) as signup_date,
         signup_date as signup_date_raw
     from raw_customers
@@ -61,6 +60,16 @@ deduped as (
     from normalized_customers
 )
 
-select * exclude (row_num)
+select
+    customer_id,
+    first_name,
+    last_name,
+    email,
+    phone,
+    city,
+    state,
+    zip_code,
+    signup_date,
+    signup_date_raw
 from deduped
 where row_num = 1

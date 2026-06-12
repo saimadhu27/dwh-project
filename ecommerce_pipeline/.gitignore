@@ -7,3 +7,7 @@ logs/
 __pycache__/
 *.py[cod]
 dev.duckdb
+
+# Claude Code
+.agents/
+skills-lock.json

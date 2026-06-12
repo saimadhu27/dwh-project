@@ -46,14 +46,14 @@ normalized_reviews as (
         -- formats found: '2022-01-07 20:31:31', '06-06-2022', '2023-05-23T11:41:18Z',
         --                '06/28/2024', '19 Jun 2024', '2022/01/24'
         coalesce(
-            try_strptime(review_date, '%Y-%m-%d %H:%M:%S'),    -- '2022-01-07 20:31:31'
-            try_strptime(review_date, '%Y-%m-%dT%H:%M:%SZ'),   -- '2023-05-23T11:41:18Z'
-            try_strptime(review_date, '%Y/%m/%d'),              -- '2022/01/24'
-            try_strptime(review_date, '%d %b %Y'),              -- '19 Jun 2024'
-            try_strptime(review_date, '%m/%d/%Y'),              -- '06/28/2024'
-            try_strptime(review_date, '%d-%m-%Y'),              -- '06-06-2022'
-            try_strptime(review_date, '%Y-%m-%d')               -- fallback ISO
-        )::date as review_date,
+            TRY_TO_DATE(review_date, 'YYYY-MM-DD HH24:MI:SS'),
+            TRY_TO_DATE(review_date, 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+            TRY_TO_DATE(review_date, 'YYYY/MM/DD'),
+            TRY_TO_DATE(review_date, 'DD MON YYYY'),
+            TRY_TO_DATE(review_date, 'MM/DD/YYYY'),
+            TRY_TO_DATE(review_date, 'DD-MM-YYYY'),
+            TRY_TO_DATE(review_date)
+        ) as review_date,
 
         review_date as review_date_raw,
 
