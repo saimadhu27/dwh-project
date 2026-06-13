@@ -35,12 +35,12 @@ SNOWFLAKE_ENV = {
     "SNOWFLAKE_SCHEMA":    os.environ.get("SNOWFLAKE_SCHEMA", "PROD"),
 }
 
-DBT_CMD = (
-    f"{DBT_BIN} "
+# Flags come AFTER the subcommand, not before it
+DBT_FLAGS = (
     f"--project-dir {PROJECT_DIR} "
     f"--profiles-dir {PROFILES_DIR} "
     f"--target {DBT_TARGET} "
-    "--no-use-colors "
+    "--no-use-colors"
 )
 
 default_args = {
@@ -64,9 +64,10 @@ with DAG(
 ) as dag:
 
     def dbt_task(task_id: str, dbt_subcommand: str) -> BashOperator:
+        # subcommand first, then flags: `dbt run --select x --project-dir ...`
         return BashOperator(
             task_id=task_id,
-            bash_command=DBT_CMD + dbt_subcommand,
+            bash_command=f"{DBT_BIN} {dbt_subcommand} {DBT_FLAGS}",
             env={**os.environ, **SNOWFLAKE_ENV},
             append_env=False,
         )
@@ -77,7 +78,7 @@ with DAG(
     # Layer 1: load raw CSV seeds
     seed_all = dbt_task("seed_all", "seed")
 
-    # Layer 2: staging views (independent — run in parallel)
+    # Layer 2: staging views (run in parallel)
     stg_customers   = dbt_task("run_stg_customers",   "run --select stg_customers")
     stg_orders      = dbt_task("run_stg_orders",      "run --select stg_orders")
     stg_products    = dbt_task("run_stg_products",    "run --select stg_products")
@@ -93,7 +94,7 @@ with DAG(
     # Layer 2b: test staging before building marts
     test_staging = dbt_task("test_staging", "test --select staging")
 
-    # Layer 3: mart tables (independent of each other — run in parallel)
+    # Layer 3: mart tables (run in parallel)
     dim_date        = dbt_task("run_dim_date",        "run --select dim_date")
     dim_customers   = dbt_task("run_dim_customers",   "run --select dim_customers")
     dim_products    = dbt_task("run_dim_products",    "run --select dim_products")

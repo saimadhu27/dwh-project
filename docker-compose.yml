@@ -14,7 +14,7 @@ x-airflow-common: &airflow-common
     SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT}
     SNOWFLAKE_USER: ${SNOWFLAKE_USER}
     SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD}
-    SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-SYSADMIN}
+    SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-ACCOUNTADMIN}
     SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE:-COMPUTE_WH}
     SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:-ECOMMERCE}
     SNOWFLAKE_SCHEMA: ${SNOWFLAKE_SCHEMA:-PROD}
@@ -29,6 +29,7 @@ x-airflow-common: &airflow-common
 
 services:
   postgres:
+    container_name: ecommerce-postgres
     image: postgres:15
     environment:
       POSTGRES_USER: airflow
@@ -42,6 +43,7 @@ services:
       retries: 5
 
   airflow-init:
+    container_name: ecommerce-airflow-init
     <<: *airflow-common
     command:
       - bash
@@ -58,6 +60,7 @@ services:
     restart: "no"
 
   airflow-scheduler:
+    container_name: ecommerce-airflow-scheduler
     <<: *airflow-common
     command: scheduler
     restart: unless-stopped
@@ -68,6 +71,7 @@ services:
       retries: 5
 
   airflow-webserver:
+    container_name: ecommerce-airflow-webserver
     <<: *airflow-common
     command: webserver
     ports:
