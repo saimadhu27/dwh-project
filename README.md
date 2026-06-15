@@ -44,6 +44,8 @@ be considered:
 ---
 
 ## Architecture
+![Alt text](imgs/ecommerce-dbt-project.png)
+
 
 ```
 Daily CSV files  (data/raw/<table>/YYYY-MM-DD/)
