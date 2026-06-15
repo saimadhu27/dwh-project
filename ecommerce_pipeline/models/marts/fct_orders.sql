@@ -1,4 +1,10 @@
-{{ config(materialized='table') }}
+{{
+  config(
+    materialized='incremental',
+    unique_key='order_id',
+    on_schema_change='sync_all_columns'
+  )
+}}
 
 -- Order-grain fact. Grain: one row per order.
 -- Payments and reviews are both 1:1 with orders in this dataset,
@@ -12,6 +18,9 @@ with orders as (
     -- source contains exact duplicate rows for ~40 orders; dedupe defensively.
     -- (Proper fix: dedupe in stg_orders.)
     select distinct * from {{ ref('stg_orders') }}
+    {% if is_incremental() %}
+      where order_date > (select max(order_date) from {{ this }})
+    {% endif %}
 ),
 
 payments as (

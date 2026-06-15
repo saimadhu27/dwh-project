@@ -33,7 +33,7 @@ models:
   ecommerce_pipeline:
     staging:
       +schema: STAGING
-      +materialized: view
+      # materialization is set per-model: incremental for transactional tables, view for reference tables
     marts:
       +schema: MARTS
       +materialized: table

@@ -9,3 +9,6 @@ __pycache__/
 .env
 .dbt/
 
+# Daily data file drops (large, managed outside git)
+data/raw/
+

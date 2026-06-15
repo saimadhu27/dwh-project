@@ -16,10 +16,12 @@ with bounds as (
 
 date_spine as (
 
-    select
-        DATEADD('day', seq4(), (select start_date from bounds))::date as date_day
-    from table(generator(rowcount => 3653))  -- up to ~10 years; trimmed by qualify
-    qualify date_day <= (select end_date from bounds)
+    select date_day
+    from (
+        select DATEADD('day', seq4(), (select start_date from bounds))::date as date_day
+        from table(generator(rowcount => 3653))  -- up to ~10 years
+    )
+    where date_day <= (select end_date from bounds)
 
 ),
 

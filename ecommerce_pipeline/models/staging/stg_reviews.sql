@@ -1,8 +1,18 @@
-{{ config(materialized='view') }}
+{{
+  config(
+    materialized='incremental',
+    unique_key='review_id',
+    on_schema_change='sync_all_columns'
+  )
+}}
 
 with raw_reviews as (
 
-    select * from {{ ref('reviews') }}
+    select *
+    from {{ source('raw', 'reviews_raw') }}
+    {% if is_incremental() %}
+      where _ingested_at > (select max(_ingested_at) from {{ this }})
+    {% endif %}
 
 ),
 

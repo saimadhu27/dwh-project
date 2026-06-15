@@ -21,6 +21,8 @@ x-airflow-common: &airflow-common
   volumes:
     - ./dags:/opt/airflow/dags
     - ./ecommerce_pipeline:/opt/airflow/ecommerce_pipeline
+    - ./scripts:/opt/airflow/scripts
+    - ./data:/opt/airflow/data
     - ./.dbt:/opt/airflow/dbt_profiles
     - airflow_logs:/opt/airflow/logs
   depends_on:

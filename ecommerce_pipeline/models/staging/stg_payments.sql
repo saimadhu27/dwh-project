@@ -1,8 +1,18 @@
-{{ config(materialized='view') }}
+{{
+  config(
+    materialized='incremental',
+    unique_key='payment_id',
+    on_schema_change='sync_all_columns'
+  )
+}}
 
 with raw_payments as (
 
-    select * from {{ ref('payments') }}
+    select *
+    from {{ source('raw', 'payments_raw') }}
+    {% if is_incremental() %}
+      where _ingested_at > (select max(_ingested_at) from {{ this }})
+    {% endif %}
 
 ),
 

@@ -1,4 +1,10 @@
-{{ config(materialized='table') }}
+{{
+  config(
+    materialized='incremental',
+    unique_key='order_item_id',
+    on_schema_change='sync_all_columns'
+  )
+}}
 
 -- Central fact table. Grain: one row per order line item.
 -- Power BI relationships:
@@ -14,6 +20,9 @@ with order_items as (
 orders as (
     -- source contains exact duplicate rows for ~40 orders; dedupe defensively.
     select distinct * from {{ ref('stg_orders') }}
+    {% if is_incremental() %}
+      where order_date > (select max(order_date) from {{ this }})
+    {% endif %}
 ),
 
 products as (

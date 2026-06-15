@@ -1,8 +1,17 @@
-{{ config(materialized='view') }}
+{{
+  config(
+    materialized='incremental',
+    unique_key='order_id',
+    on_schema_change='sync_all_columns'
+  )
+}}
 
 with raw_orders as (
     select *
-    from {{ ref('orders') }}
+    from {{ source('raw', 'orders_raw') }}
+    {% if is_incremental() %}
+      where _ingested_at > (select max(_ingested_at) from {{ this }})
+    {% endif %}
 ),
 
 deduped_orders as (
