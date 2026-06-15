@@ -46,25 +46,6 @@ be considered:
 ## Architecture
 ![Alt text](imgs/ecommerce-dbt-project.png)
 
-
-```
-Daily CSV files  (data/raw/<table>/YYYY-MM-DD/)
-        │
-        ▼  scripts/ingest_to_snowflake.py 
-        │
-        ▼
-  RAW schema (Snowflake)  ── orders_raw, order_items_raw, payments_raw, reviews_raw
-        │                    customers + products remain as dbt seeds
-        ▼
-  STAGING schema ──────────── Incremental models: clean, normalise, deduplicate
-        │                    (only new rows processed each run)
-        ▼
-  MARTS schema ────────────── Incremental facts + full-refresh dimensions
-        │
-        ▼
-  BI Layer (Power BI / Tableau)
-```
-
 ---
 
 ## Data Model
