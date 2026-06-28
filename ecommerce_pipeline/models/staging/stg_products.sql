@@ -2,7 +2,7 @@
 
 with raw_products as (
 
-    select * from {{ ref('products') }}
+    select * from {{ source('raw', 'products_raw') }}
 
 ),
 
@@ -71,7 +71,9 @@ normalized_products as (
             when cost  is null then true
             when sku   is null then true
             else false
-        end as has_missing_data
+        end as has_missing_data,
+
+        _ingested_at::TIMESTAMP_NTZ as ingested_at
 
     from raw_products
 

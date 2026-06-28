@@ -11,7 +11,7 @@ with raw_reviews as (
     select *
     from {{ source('raw', 'reviews_raw') }}
     {% if is_incremental() %}
-      where _ingested_at > (select max(_ingested_at) from {{ this }})
+      where _ingested_at::timestamp_ntz > (select max(ingested_at) from {{ this }})
     {% endif %}
 
 ),
@@ -53,8 +53,6 @@ normalized_reviews as (
         end as is_verified_purchase,
 
         -- date standardization
-        -- formats found: '2022-01-07 20:31:31', '06-06-2022', '2023-05-23T11:41:18Z',
-        --                '06/28/2024', '19 Jun 2024', '2022/01/24'
         coalesce(
             TRY_TO_DATE(review_date, 'YYYY-MM-DD HH24:MI:SS'),
             TRY_TO_DATE(review_date, 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
@@ -69,11 +67,13 @@ normalized_reviews as (
 
         -- flags
         case
-            when rating           is null then true
-            when review_date      is null then true
+            when rating            is null then true
+            when review_date       is null then true
             when verified_purchase is null then true
             else false
-        end as has_missing_data
+        end as has_missing_data,
+
+        _ingested_at::TIMESTAMP_NTZ as ingested_at
 
     from raw_reviews
 

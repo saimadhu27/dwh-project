@@ -6,8 +6,8 @@ sources:
     schema: RAW
     description: >
       Raw tables loaded daily by the ingestion script from date-partitioned CSV files.
-      Each table has an _ingested_at column added at load time, used as the incremental
-      watermark in downstream dbt models.
+      Each table has an _ingested_at column added at load time; cast to
+      TIMESTAMP_NTZ in staging models via _ingested_at::TIMESTAMP_NTZ.
 
     tables:
       - name: orders_raw
@@ -19,9 +19,31 @@ sources:
             error_after: {count: 49, period: hour}
         columns:
           - name: order_id
+            description: UUID primary key for the order.
             tests:
               - not_null
+          - name: customer_id
+            description: FK to customers_raw.
+            tests:
+              - not_null
+          - name: order_date
+            description: Order date in one of several raw formats.
+            tests:
+              - not_null
+          - name: ship_date
+            description: Shipment date — nullable for pending/processing orders.
+          - name: delivery_date
+            description: Delivery date — nullable until delivered.
+          - name: status
+            description: Raw order status, may contain typos normalised in staging.
+          - name: channel
+            description: Sales channel — raw casing/spelling normalised in staging.
+          - name: discount_amount
+            description: Order-level discount in USD. Nullable.
+          - name: order_total
+            description: Net order total after line discounts minus order discount.
           - name: _ingested_at
+            description: Load timestamp (VARCHAR) set by ingest_to_snowflake.py.
             tests:
               - not_null
 
@@ -34,14 +56,34 @@ sources:
             error_after: {count: 49, period: hour}
         columns:
           - name: order_id
+            description: FK to orders_raw.
             tests:
               - not_null
+          - name: line_item
+            description: Sequential line item number within the order (1-based).
+            tests:
+              - not_null
+          - name: product_id
+            description: FK to products_raw.
+            tests:
+              - not_null
+          - name: quantity
+            description: Units ordered. Between 1 and 10.
+            tests:
+              - not_null
+          - name: unit_price
+            description: Price per unit at time of order in USD.
+            tests:
+              - not_null
+          - name: line_discount
+            description: Line-level discount in USD. Nullable.
           - name: _ingested_at
+            description: Load timestamp (VARCHAR) set by ingest_to_snowflake.py.
             tests:
               - not_null
 
       - name: payments_raw
-        description: One row per payment record as delivered in the daily file drop.
+        description: One row per payment — exactly one payment per order.
         config:
           loaded_at_field: _ingested_at
           freshness:
@@ -49,14 +91,36 @@ sources:
             error_after: {count: 49, period: hour}
         columns:
           - name: payment_id
+            description: 32-char hex surrogate key.
             tests:
               - not_null
+              - unique
+          - name: order_id
+            description: FK to orders_raw. One payment per order.
+            tests:
+              - not_null
+              - unique
+          - name: payment_type
+            description: Raw payment method — typos normalised in staging.
+          - name: amount
+            description: Payment amount in USD, equals order_total.
+            tests:
+              - not_null
+          - name: currency
+            description: Raw currency string normalised to USD in staging.
+          - name: payment_status
+            description: Raw payment status — typos normalised in staging.
+          - name: transaction_ref
+            description: Transaction reference in TXN[0-9]+ format.
+          - name: payment_date
+            description: Payment date in one of several raw formats.
           - name: _ingested_at
+            description: Load timestamp (VARCHAR) set by ingest_to_snowflake.py.
             tests:
               - not_null
 
       - name: reviews_raw
-        description: One row per review record as delivered in the daily file drop.
+        description: One row per review — at most one review per order (~35% of orders).
         config:
           loaded_at_field: _ingested_at
           freshness:
@@ -64,8 +128,113 @@ sources:
             error_after: {count: 49, period: hour}
         columns:
           - name: review_id
+            description: UUID primary key for the review.
             tests:
               - not_null
+              - unique
+          - name: order_id
+            description: FK to orders_raw.
+            tests:
+              - not_null
+          - name: rating
+            description: Star rating 1–5.
+            tests:
+              - not_null
+          - name: comment
+            description: Free-text review comment. Nullable.
+          - name: helpful_votes
+            description: Count of helpful votes. Nullable.
+          - name: verified_purchase
+            description: Raw boolean in various formats normalised in staging.
+          - name: review_date
+            description: Review date in one of several raw formats.
           - name: _ingested_at
+            description: Load timestamp (VARCHAR) set by ingest_to_snowflake.py.
+            tests:
+              - not_null
+
+      - name: customers_raw
+        description: New customer signups appended daily by the generator.
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 25, period: hour}
+            error_after: {count: 49, period: hour}
+        columns:
+          - name: customer_id
+            description: UUID primary key for the customer.
+            tests:
+              - not_null
+              - unique
+          - name: first_name
+            description: Customer first name, starts with uppercase.
+            tests:
+              - not_null
+          - name: last_name
+            description: Customer last name, starts with uppercase.
+            tests:
+              - not_null
+          - name: email
+            description: Customer email address.
+            tests:
+              - not_null
+          - name: phone
+            description: Phone number. Nullable.
+          - name: city
+            description: City, consistent with state.
+          - name: state
+            description: One of 8 accepted US states.
+            tests:
+              - not_null
+          - name: zip_code
+            description: 5-digit US zip code.
+          - name: signup_date
+            description: Date the customer signed up, in one of several raw formats.
+          - name: age
+            description: Customer age 18–80. Nullable.
+          - name: _ingested_at
+            description: Load timestamp (VARCHAR) set by ingest_to_snowflake.py.
+            tests:
+              - not_null
+
+      - name: products_raw
+        description: New product catalog entries appended daily by the generator.
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 25, period: hour}
+            error_after: {count: 49, period: hour}
+        columns:
+          - name: product_id
+            description: UUID primary key for the product.
+            tests:
+              - not_null
+              - unique
+          - name: product_name
+            description: Full product name including brand prefix.
+            tests:
+              - not_null
+          - name: category
+            description: One of 10 accepted product categories.
+            tests:
+              - not_null
+          - name: sku
+            description: SKU in SKU-XXXXX format. Nullable.
+          - name: price
+            description: Retail price in USD, greater than 0.
+            tests:
+              - not_null
+          - name: cost
+            description: Cost of goods in USD. Nullable.
+          - name: stock_qty
+            description: Units in stock, >= 0.
+          - name: brand
+            description: Brand name. Nullable.
+          - name: weight_kg
+            description: Product weight in kg. Nullable.
+          - name: avg_rating
+            description: Catalog average rating 1.0–5.0. Nullable.
+          - name: _ingested_at
+            description: Load timestamp (VARCHAR) set by ingest_to_snowflake.py.
             tests:
               - not_null

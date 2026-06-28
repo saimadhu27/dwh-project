@@ -18,8 +18,7 @@ with order_items as (
 ),
 
 orders as (
-    -- source contains exact duplicate rows for ~40 orders; dedupe defensively.
-    select distinct * from {{ ref('stg_orders') }}
+    select * from {{ ref('stg_orders') }}
     {% if is_incremental() %}
       where order_date > (select max(order_date) from {{ this }})
     {% endif %}

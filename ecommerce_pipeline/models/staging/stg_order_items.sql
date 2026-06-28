@@ -11,7 +11,7 @@ with raw_order_items as (
     select *
     from {{ source('raw', 'order_items_raw') }}
     {% if is_incremental() %}
-      where _ingested_at > (select max(_ingested_at) from {{ this }})
+      where _ingested_at::timestamp_ntz > (select max(ingested_at) from {{ this }})
     {% endif %}
 
 ),
@@ -23,9 +23,8 @@ normalized_order_items as (
         line_item as line_item_number,
 
         -- surrogate key: unique identifier per order line
-        md5(concat_ws('-', order_id, cast(line_item as varchar)))
-                                                                as order_item_id,
-        
+        md5(concat_ws('-', order_id, cast(line_item as varchar))) as order_item_id,
+
         product_id,
         quantity,
         unit_price,
@@ -33,7 +32,7 @@ normalized_order_items as (
         round(unit_price * quantity, 2) as gross_line_total,
         round(
             (unit_price * quantity) - coalesce(line_discount, 0), 2
-        )    as net_line_total,
+        ) as net_line_total,
 
         -- discount as a % of gross total (for analysis)
         round(
@@ -47,6 +46,8 @@ normalized_order_items as (
             when line_discount is not null and line_discount > 0 then true
             else false
         end as is_discounted,
+
+        _ingested_at::TIMESTAMP_NTZ as ingested_at
 
     from raw_order_items
 

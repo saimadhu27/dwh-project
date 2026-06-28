@@ -8,8 +8,7 @@
 -- a useful static slicer.
 
 with customers as (
-    -- source contains exact duplicate rows for ~30 customers; dedupe defensively.
-    select distinct * from {{ ref('stg_customers') }}
+    select * from {{ ref('stg_customers') }}
 ),
 
 orders as (

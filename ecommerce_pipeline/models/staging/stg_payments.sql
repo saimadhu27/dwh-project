@@ -11,7 +11,7 @@ with raw_payments as (
     select *
     from {{ source('raw', 'payments_raw') }}
     {% if is_incremental() %}
-      where _ingested_at > (select max(_ingested_at) from {{ this }})
+      where _ingested_at::timestamp_ntz > (select max(ingested_at) from {{ this }})
     {% endif %}
 
 ),
@@ -45,7 +45,7 @@ normalized_payments as (
         amount,
         -- currency standardization
         -- raw data has '$', 'Usd', 'US Dollar', 'USD' — all USD
-        'USD'  as currency,
+        'USD' as currency,
 
         -- payment status standardization
         -- raw data has casing issues and typos (e.g. 'succes', 'SUCCESS', 'failed')
@@ -55,11 +55,9 @@ normalized_payments as (
             when 'FAILED'  then 'Failed'
             when 'PENDING' then 'Pending'
             else 'Unknown'
-        end  as payment_status,
+        end as payment_status,
 
         -- date standardization
-        -- raw data has multiple formats:
-        --   '28 Sep 2022', '2024-07-18T10:52:02Z', '10-01-2024', '2023/07/22', '02/22/2023'
         coalesce(
             TRY_TO_DATE(payment_date, 'DD MON YYYY'),
             TRY_TO_DATE(payment_date, 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
@@ -81,11 +79,13 @@ normalized_payments as (
         end as is_successful,
 
         case
-            when amount is null then true
-            when payment_date is null then true
+            when amount         is null then true
+            when payment_date   is null then true
             when payment_status is null then true
             else false
-        end as has_missing_data
+        end as has_missing_data,
+
+        _ingested_at::TIMESTAMP_NTZ as ingested_at
 
     from raw_payments
 

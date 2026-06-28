@@ -4,13 +4,16 @@ Airflow DAG: ecommerce_pipeline
 Orchestrates the daily ingestion + dbt pipeline on Snowflake.
 
 Task execution order:
-  ingest_raw_files          # load date-partitioned CSVs into Snowflake RAW
-    -> source_freshness     # dbt source freshness check
-    -> dbt_deps
-      -> seed_reference     # dbt seed: customers + products (static reference data)
-        -> stg_* models  [6 tasks, parallel]  -- transactional: incremental; reference: view
+  generate_data             # generate date-partitioned CSV files for the logical date
+    -> ingest_raw_files     # append CSVs into Snowflake RAW (append mode)
+      -> source_freshness   # dbt source freshness check
+      -> dbt_deps
+        -> stg_* models  [6 tasks, parallel]
+            stg_orders / stg_order_items / stg_payments / stg_reviews: incremental
+            stg_customers / stg_products: views (full dedup across all history)
           -> test_staging
-            -> dim_* / fct_* models  [5 tasks, parallel]  -- facts: incremental; dims: full-refresh
+            -> dim_* / fct_* models  [5 tasks, parallel]
+                fct_orders / fct_order_items: incremental; dim_*: full-refresh tables
               -> test_marts
 """
 
@@ -75,8 +78,16 @@ with DAG(
             append_env=False,
         )
 
-    # Layer 0: ingest yesterday's CSV partition into Snowflake RAW
-    # {{ ds }} is the Airflow logical date (the day being processed, i.e. yesterday for a daily DAG)
+    # Layer 0: generate CSV files for the logical date
+    # {{ ds }} is the Airflow logical date (YYYY-MM-DD of the day being processed)
+    generate_data = BashOperator(
+        task_id="generate_data",
+        bash_command=f"python {SCRIPTS_DIR}/generator.py --date {{{{ ds }}}}",
+        env={**os.environ, **SNOWFLAKE_ENV},
+        append_env=False,
+    )
+
+    # Layer 0b: append the generated CSV partition into Snowflake RAW
     ingest_raw_files = BashOperator(
         task_id="ingest_raw_files",
         bash_command=f"python {SCRIPTS_DIR}/ingest_to_snowflake.py --date {{{{ ds }}}}",
@@ -90,12 +101,8 @@ with DAG(
     # Layer 1: install packages
     deps = dbt_task("dbt_deps", "deps")
 
-    # Layer 2: seed static reference tables (customers + products only)
-    seed_reference = dbt_task("seed_reference", "seed --select customers products")
-
-    # Layer 3: staging models (run in parallel)
-    # Transactional models (orders, order_items, payments, reviews) are now incremental.
-    # Reference models (customers, products) remain views backed by seeds.
+    # Layer 2: staging models (run in parallel)
+    # Transactional models are incremental; customers/products are views with full dedup.
     stg_customers   = dbt_task("run_stg_customers",   "run --select stg_customers")
     stg_orders      = dbt_task("run_stg_orders",      "run --select stg_orders")
     stg_products    = dbt_task("run_stg_products",    "run --select stg_products")
@@ -108,10 +115,10 @@ with DAG(
         stg_payments, stg_reviews, stg_order_items,
     ]
 
-    # Layer 3b: test staging before building marts
+    # Layer 2b: test staging before building marts
     test_staging = dbt_task("test_staging", "test --select staging")
 
-    # Layer 4: mart models (run in parallel)
+    # Layer 3: mart models (run in parallel)
     # fct_orders and fct_order_items are incremental; dim_* are full-refresh tables.
     dim_date        = dbt_task("run_dim_date",        "run --select dim_date")
     dim_customers   = dbt_task("run_dim_customers",   "run --select dim_customers")
@@ -121,8 +128,8 @@ with DAG(
 
     mart_models = [dim_date, dim_customers, dim_products, fct_orders, fct_order_items]
 
-    # Layer 4b: test marts
+    # Layer 3b: test marts
     test_marts = dbt_task("test_marts", "test --select marts")
 
     # Dependency chain
-    ingest_raw_files >> source_freshness >> deps >> seed_reference >> staging_models >> test_staging >> mart_models >> test_marts
+    generate_data >> ingest_raw_files >> source_freshness >> deps >> staging_models >> test_staging >> mart_models >> test_marts

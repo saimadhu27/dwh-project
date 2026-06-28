@@ -24,7 +24,7 @@ models:
               field: customer_id
 
       - name: order_date
-        description: Timestamp when the order was placed.
+        description: Parsed order date.
         tests:
           - not_null
 
@@ -35,7 +35,7 @@ models:
         description: Date the order was delivered. Null until delivery is confirmed.
 
       - name: order_status
-        description: Status of the order.
+        description: Normalised order status.
         tests:
           - not_null
           - accepted_values:
@@ -49,7 +49,7 @@ models:
                 - unknown
 
       - name: channel
-        description: Channel through which the order was placed.
+        description: Normalised sales channel.
         tests:
           - accepted_values:
               values:
@@ -59,52 +59,55 @@ models:
                 - other
 
       - name: discount_amount
-        description: Discount applied to the order in dollars. Null means no discount.
+        description: Order-level discount in dollars. Null means no discount.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
 
       - name: order_total
-        description: Gross order value in dollars before subtracting discounts.
+        description: Net order value in dollars after line discounts minus order discount.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
- 
+
       - name: days_to_ship
-        description: Number of days between order_date and ship_date. Null if either date is missing.
- 
+        description: Days between order_date and ship_date. Null if either date is missing.
+
       - name: days_to_delivery
-        description: Number of days between ship_date and delivery_date. Null if either date is missing.
- 
+        description: Days between ship_date and delivery_date. Null if either date is missing.
+
       - name: order_date_raw
         description: Original raw order_date string from source — kept for debugging failed date parses.
- 
+
       - name: ship_date_raw
         description: Original raw ship_date string from source — kept for debugging failed date parses.
- 
+
       - name: delivery_date_raw
         description: Original raw delivery_date string from source — kept for debugging failed date parses.
+
+      - name: ingested_at
+        description: Load timestamp (TIMESTAMP_NTZ) cast from raw _ingested_at VARCHAR.
 
   ## Customers table
   - name: stg_customers
     description: >
-      Information about customers. One row per customer.
+      Information about customers. One row per customer, deduplicated on customer_id.
 
     columns:
       - name: customer_id
-        description: Primary key - unique identifier for each customer.
+        description: Primary key — unique identifier for each customer.
         tests:
           - unique
           - not_null
 
       - name: first_name
-        description: First name of the customer.
+        description: First name of the customer, normalised to title case.
         tests:
           - dbt_expectations.expect_column_values_to_match_regex:
               regex: "^[A-Z]"
-      
+
       - name: last_name
-        description: Last name of the customer.
+        description: Last name of the customer, normalised to title case.
         tests:
           - dbt_expectations.expect_column_values_to_match_regex:
               regex: "^[A-Z]"
@@ -113,13 +116,13 @@ models:
         description: Email address of the customer.
 
       - name: phone
-        description: Phone number of the customer.
+        description: Phone number of the customer. Nullable.
 
       - name: city
         description: City where the customer is located.
 
       - name: state
-        description: State where the customer is located.
+        description: US state, normalised from abbreviations and variations.
         tests:
           - accepted_values:
               values:
@@ -131,98 +134,97 @@ models:
                 - Washington
                 - Illinois
                 - Georgia
-      
+
       - name: zip_code
-        description: ZIP code of the customer's location.
+        description: 5-digit ZIP code of the customer's location.
 
       - name: signup_date
-        description: Date when the customer signed up.
+        description: Parsed date when the customer signed up.
 
       - name: signup_date_raw
-        description: Original raw signup_date, just kept for debugging purposes.
+        description: Original raw signup_date string — kept for debugging.
+
+      - name: age
+        description: Customer age in years (18–80). Nullable.
+
+      - name: ingested_at
+        description: Load timestamp (TIMESTAMP_NTZ) cast from raw _ingested_at VARCHAR.
 
   ## Products table
   - name: stg_products
     description: >
-      Product information. One row per product.
+      Product catalog. One row per product.
 
     columns:
       - name: product_id
-        description: Primary key - unique identifier for each product.
+        description: Primary key — unique identifier for each product.
         tests:
           - unique
           - not_null
 
       - name: product_name
-        description: Name of the product.
+        description: Full product name including brand prefix.
 
       - name: category
-        description: Product category.
+        description: Normalised product category.
         tests:
           - accepted_values:
               values:
                 - Electronics
                 - Clothing
-                - Home
+                - Home & Garden
                 - Beauty
                 - Sports
                 - Toys
                 - Automotive
                 - Books
-                - Home & Garden
                 - Food & Grocery
                 - Office Supplies
                 - Unknown
-      
+
       - name: sku
-        description: >
-          Stock Keeping Unit code. Should be unique per product but one duplicate
-          (SKU-84177) exists in the source across two distinct products — flagged
-          as a warning rather than an error. 6 rows have no SKU.
+        description: SKU in SKU-XXXXX format. Nullable.
         tests:
           - unique:
               severity: warn
               config:
                 where: "sku is not null"
- 
+
       - name: price
-        description: Retail selling price in USD. 
+        description: Retail selling price in USD.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               strictly: true
               config:
                 where: "price is not null"
- 
+
       - name: cost
-        description: Unit cost (COGS) in USD.
+        description: Unit cost (COGS) in USD. Nullable.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               strictly: true
               config:
                 where: "cost is not null"
- 
+
       - name: gross_margin
-        description: >
-          price - cost, rounded to 2 dp. 
+        description: price - cost, rounded to 2 dp.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               config:
                 where: "gross_margin is not null"
- 
+
       - name: margin_pct
-        description: >
-          (price - cost) / price, rounded to 4 dp. Between 0 and 1 for all
-          observed rows.
+        description: (price - cost) / price, rounded to 4 dp. Between 0 and 1.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               max_value: 1
               config:
                 where: "margin_pct is not null"
- 
+
       - name: stock_qty
         description: Current units in stock.
         tests:
@@ -230,64 +232,64 @@ models:
               min_value: 0
               config:
                 where: "stock_qty is not null"
- 
+
       - name: brand
-        description: Name of the brand.
- 
+        description: Brand name. Nullable.
+
       - name: weight_kg
-        description: Product weight in kilograms.
+        description: Product weight in kilograms. Nullable.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               strictly: true
               config:
                 where: "weight_kg is not null"
- 
+
       - name: avg_rating
-        description: >
-          Average customer rating.
+        description: Average customer rating 1.0–5.0. Nullable.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 1.0
               max_value: 5.0
               config:
                 where: "avg_rating is not null"
- 
+
       - name: has_missing_data
-        description: >
-          True when any of price, cost, or sku is null.
+        description: True when any of price, cost, or sku is null.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
-  
+
+      - name: ingested_at
+        description: Load timestamp (TIMESTAMP_NTZ) cast from raw _ingested_at VARCHAR.
+
   ## Payments table
   - name: stg_payments
     description: >
-      Contains information about payments for orders. One row per payment.
- 
+      Payment records. One row per payment, one payment per order.
+
     columns:
- 
+
       - name: payment_id
-        description: Primary key.
+        description: Primary key — 32-char hex.
         tests:
           - not_null
           - unique
           - dbt_expectations.expect_column_values_to_match_regex:
               regex: "^[a-f0-9]{32}$"
- 
+
       - name: order_id
-        description: >
-          Foreign key to stg_orders. One payment per order.
+        description: Foreign key to stg_orders. One payment per order.
         tests:
           - not_null
           - unique
           - relationships:
               to: ref('stg_orders')
               field: order_id
- 
+
       - name: payment_type
-        description: How the customer paid.
+        description: Normalised payment method.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
@@ -298,27 +300,26 @@ models:
                 - Cash
                 - Bank Transfer
                 - Unknown
- 
+
       - name: amount
-        description: >
-          Payment amount in USD.
+        description: Payment amount in USD.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               strictly: true
               config:
                 where: "amount is not null"
- 
+
       - name: currency
-        description: Currency of the payment amount.
+        description: Currency — always USD after normalisation.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set:
                 - USD
- 
+
       - name: payment_status
-        description: Status of the payment.
+        description: Normalised payment status.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
@@ -327,15 +328,15 @@ models:
                 - Failed
                 - Pending
                 - Unknown
- 
+
       - name: payment_date
-        description: Date when the payment was made.
- 
+        description: Parsed payment date. Nullable.
+
       - name: payment_date_raw
         description: Original unparsed payment_date string retained for debugging.
- 
+
       - name: transaction_ref
-        description: Transaction id of the payment.
+        description: Transaction reference in TXN[0-9]+ format.
         tests:
           - unique:
               severity: warn
@@ -345,24 +346,27 @@ models:
               regex: "^TXN[0-9]+$"
               config:
                 where: "transaction_ref is not null"
- 
+
       - name: is_successful
         description: True when payment_status is 'Success'.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
- 
+
       - name: has_missing_data
         description: True when any of amount, payment_date, or payment_status is null.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
-  
+
+      - name: ingested_at
+        description: Load timestamp (TIMESTAMP_NTZ) cast from raw _ingested_at VARCHAR.
+
   ## Reviews table
   - name: stg_reviews
-    description: Contains customer reviews for products. One row per review.
+    description: Customer reviews. One row per review, at most one per order.
 
     columns:
 
@@ -381,16 +385,16 @@ models:
               field: order_id
 
       - name: rating
-        description: Customer rating for the product, from 1 to 5.
+        description: Star rating 1–5.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 1
               max_value: 5
               config:
                 where: "rating is not null"
-      
+
       - name: sentiment
-        description: Sentiment of the review text.
+        description: Sentiment derived from rating (Positive ≥4, Neutral =3, Negative ≤2).
         tests:
           - accepted_values:
               values:
@@ -399,25 +403,23 @@ models:
                 - Negative
 
       - name: comment
-        description: Customer's comment on the product.
-      
+        description: Customer's free-text comment. Null when no text was left.
+
       - name: has_comment
-        descripition: If the customer commented on the product then its true, otherwise its false.
+        description: True when the customer left a non-empty comment.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
 
       - name: helpful_votes
-        description: Number of helpful votes the review received.
+        description: Count of helpful votes (0 when none recorded).
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
-              config:
-                where: "helpful_votes is not null"
 
       - name: is_verified_purchase
-        description: If the review is from a verified purchase then its true, otherwise its false.
+        description: True for verified purchase, false otherwise, null when unknown.
         tests:
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
@@ -425,21 +427,27 @@ models:
                 where: "is_verified_purchase is not null"
 
       - name: review_date
-        description: Date when the review was submitted.
-      
+        description: Parsed date the review was submitted. Nullable.
+
+      - name: review_date_raw
+        description: Original raw review_date string — kept for debugging.
+
       - name: has_missing_data
-        description: True when any of rating, review_date or verified_purchase is null, else false.
+        description: True when any of rating, review_date, or verified_purchase is null.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
 
+      - name: ingested_at
+        description: Load timestamp (TIMESTAMP_NTZ) cast from raw _ingested_at VARCHAR.
+
   ## Order items table
   - name: stg_order_items
-    description: One row per product in an order. Orders with multiple products will have multiple rows in this table.
+    description: One row per order line item. Multiple rows per order when multiple products purchased.
 
     columns:
-     
+
       - name: order_id
         description: Foreign key to stg_orders.
         tests:
@@ -449,14 +457,14 @@ models:
               field: order_id
 
       - name: line_item_number
-        description: Line item number for the product within the order. Starts at 1 for each order and increments for each additional product.
+        description: Sequential line item number within the order, starting at 1.
 
       - name: order_item_id
-        description: Surrogate key generated from (order_id, line_item). Unique per row.
+        description: Surrogate key — MD5 of (order_id, line_item). Unique per row.
         tests:
           - not_null
           - unique
- 
+
       - name: product_id
         description: Foreign key to stg_products.
         tests:
@@ -464,16 +472,16 @@ models:
           - relationships:
               to: ref('stg_products')
               field: product_id
- 
+
       - name: quantity
-        description: Units ordered for this line item. 
+        description: Units ordered for this line item.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 1
               max_value: 100
               config:
                 where: "quantity is not null"
- 
+
       - name: unit_price
         description: Price per unit in USD at time of order.
         tests:
@@ -482,33 +490,33 @@ models:
               strictly: true
               config:
                 where: "unit_price is not null"
- 
+
       - name: line_discount
-        description: Discount applied to this line item in USD.
+        description: Discount applied to this line item in USD (0 when no discount).
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
- 
+
       - name: gross_line_total
-        description: unit_price * quantity, rounded to 2dp. Null when quantity or unit_price is null.
+        description: unit_price × quantity, rounded to 2 dp.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               config:
                 where: "gross_line_total is not null"
- 
+
       - name: net_line_total
-        description: gross_line_total - line_discount, rounded to 2dp. 
+        description: gross_line_total − line_discount, rounded to 2 dp.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               severity: warn
               config:
                 where: "net_line_total is not null"
- 
+
       - name: discount_pct
-        description: line_discount / gross_line_total, rounded to 4dp. 
+        description: line_discount / gross_line_total, rounded to 4 dp.
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
@@ -516,11 +524,13 @@ models:
               severity: warn
               config:
                 where: "discount_pct is not null"
- 
+
       - name: is_discounted
-        description: True when line_discount is not null and greater than 0.
+        description: True when line_discount > 0.
         tests:
           - not_null
           - dbt_expectations.expect_column_values_to_be_in_set:
               value_set: [true, false]
- 
+
+      - name: ingested_at
+        description: Load timestamp (TIMESTAMP_NTZ) cast from raw _ingested_at VARCHAR.

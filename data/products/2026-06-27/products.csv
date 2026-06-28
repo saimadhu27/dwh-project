@@ -1,0 +1,13 @@
+product_id,product_name,category,sku,price,cost,stock_qty,brand,weight_kg,avg_rating
+faf4c240-b7c7-425f-9982-0533bfe1b4bc,StellarGoods Bamboo Cutting Board,Home & Garden,SKU-58300,179.37,81.13,230,ZenCore,,1.4
+a1ea2e15-d859-4f99-b29d-9b04e11f6d0c,IronLeaf Bamboo Cutting Board,Home & Garden,SKU-67218,213.77,123.09,437,BlueCrest,,3.2
+009317a9-dfcb-4ba9-a04e-7ba1da58f2c0,IronLeaf Seat Organizer,Automotive,SKU-22289,388.51,265.67,15,,2.17,4.3
+6b26d7f1-4d56-4e6b-abb4-3e3434692bca,OakField Building Blocks Set,Toys,,327.36,143.84,157,PeakLine,9.33,3.3
+6bf43611-b3da-445f-91c9-38ef0eede37a,ZenCore Stuffed Animal,Toys,SKU-86563,254.74,122.44,192,BlueCrest,16.07,3.6
+6edd5411-16c5-467d-ab58-c051af8582c2,UrbanCraft Mixed Nuts 1lb,Food & Grocery,SKU-26248,99.51,62.8,132,StellarGoods,6.49,
+9014053d-4491-46e0-bcf1-c35db7054213,StellarGoods Lip Balm Set,Beauty,SKU-70260,342.4,223.19,468,ZenCore,,4.8
+93ecd886-5a32-4048-a777-4d637be36c0a,NovaBrand Seat Organizer,Automotive,SKU-92416,25.42,15.15,326,UrbanCraft,0.45,3.8
+14c196ee-c52a-4e34-aed0-c2c533a58587,UrbanCraft Wireless Earbuds,Electronics,SKU-41393,432.62,302.5,270,NovaBrand,,4.2
+02e42537-e758-4001-bc76-2f2c7f3a1542,ZenCore Face Serum,Beauty,SKU-20120,326.64,,234,BlueCrest,13.53,1.8
+858f8c03-a1b1-44ed-bef8-93e3becb9b7e,ZenCore Bluetooth Speaker,Electronics,SKU-20072,364.25,231.72,221,PeakLine,16.55,4.6
+1eb68f76-3e62-49aa-b637-a95bedffa16e,AuraTech Sticky Notes Pack,Office Supplies,SKU-60964,285.0,128.98,477,StellarGoods,4.38,4.6

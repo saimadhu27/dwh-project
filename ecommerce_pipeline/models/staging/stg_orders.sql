@@ -10,13 +10,13 @@ with raw_orders as (
     select *
     from {{ source('raw', 'orders_raw') }}
     {% if is_incremental() %}
-      where _ingested_at > (select max(_ingested_at) from {{ this }})
+      where _ingested_at::timestamp_ntz > (select max(ingested_at) from {{ this }})
     {% endif %}
 ),
 
 deduped_orders as (
     select *,
-        row_number() over (partition by order_id order by order_id) as row_num
+        row_number() over (partition by order_id order by _ingested_at desc) as row_num
     from raw_orders
 ),
 
@@ -58,7 +58,7 @@ normalized_orders as (
             when status_clean in ('shipped', 'shiped', 'shippd') then 'shipped'
             when status_clean in ('delivered', 'deliverd', 'delvered', 'delviry', 'delieved') then 'delivered'
             when status_clean in ('cancelled', 'canceled', 'cancel') then 'cancelled'
-            when status_clean in ('returned', 'Returned', 'RETURNED', 'returnd', 'rturned') then 'returned'
+            when status_clean in ('returned', 'returnd', 'rturned') then 'returned'
             else 'unknown'
         end as order_status,
         case
@@ -69,13 +69,14 @@ normalized_orders as (
         end as order_channel,
         discount_amount,
         order_total,
-        order_date as order_date_raw,
-        ship_date as ship_date_raw,
-        delivery_date as delivery_date_raw
+        order_date     as order_date_raw,
+        ship_date      as ship_date_raw,
+        delivery_date  as delivery_date_raw,
+        _ingested_at::TIMESTAMP_NTZ as ingested_at
     from (
         select
             *,
-            lower(trim(status)) as status_clean,
+            lower(trim(status))  as status_clean,
             lower(trim(channel)) as channel_clean
         from deduped_orders
         where row_num = 1
@@ -102,7 +103,11 @@ final_orders as (
             when ship_date is not null and delivery_date is not null
                 then DATEDIFF('day', ship_date, delivery_date)
             else null
-        end as days_to_delivery
+        end as days_to_delivery,
+        order_date_raw,
+        ship_date_raw,
+        delivery_date_raw,
+        ingested_at
     from normalized_orders
 )
 

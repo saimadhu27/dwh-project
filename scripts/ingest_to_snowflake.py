@@ -14,7 +14,7 @@ Usage:
 import argparse
 import os
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -23,13 +23,13 @@ from dotenv import load_dotenv
 from snowflake.connector.pandas_tools import write_pandas
 
 # Tables that land as daily files. Customers and products remain as dbt seeds.
-TRANSACTIONAL_TABLES = ["orders", "order_items", "payments", "reviews"]
+TRANSACTIONAL_TABLES = ["orders", "order_items", "payments", "reviews", "customers", "products"]
 
 # When running locally: PROJECT_ROOT is the repo root (two levels up from scripts/).
 # When running inside Docker (/opt/airflow/scripts/): data is at /opt/airflow/data/.
 _repo_root = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = Path("/opt/airflow") if Path("/opt/airflow").exists() else _repo_root
-DATA_ROOT = PROJECT_ROOT / "data" / "raw"
+DATA_ROOT = PROJECT_ROOT / "data" 
 
 
 def get_snowflake_conn():
@@ -53,7 +53,9 @@ def ensure_table(cursor, table_name: str, df: pd.DataFrame):
         "bool": "BOOLEAN",
         "object": "VARCHAR",
         "datetime64[ns]": "TIMESTAMP_NTZ",
+        "datetime64[us]": "TIMESTAMP_NTZ",
         "datetime64[ns, UTC]": "TIMESTAMP_NTZ",
+        "datetime64[us, UTC]": "TIMESTAMP_NTZ",
     }
     col_defs = []
     for col, dtype in df.dtypes.items():
@@ -69,8 +71,8 @@ def load_partition(conn, table_name: str, partition_date: str):
         print(f"  [SKIP] {csv_path} not found")
         return 0
 
-    df = pd.read_csv(csv_path, dtype=str)  # read everything as str to preserve raw values
-    df["_ingested_at"] = pd.Timestamp.now("UTC").replace(tzinfo=None)
+    df = pd.read_csv(csv_path)  # read everything as str to preserve raw values
+    df["_ingested_at"] = str(datetime.now(timezone.utc).replace(tzinfo=None))
 
     # Snowflake write_pandas requires uppercase column names
     df.columns = [c.upper() for c in df.columns]
@@ -85,7 +87,7 @@ def load_partition(conn, table_name: str, partition_date: str):
         table_name=target_table,
         schema="RAW",
         auto_create_table=False,
-        overwrite=False,  # append-only
+        overwrite=False,  # append — staging models dedup by ingested_at
         quote_identifiers=True,
     )
     if not success:
