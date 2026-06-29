@@ -12,3 +12,4 @@ __pycache__/
 # Daily data file drops (large, managed outside git)
 data/raw/
 
+data/

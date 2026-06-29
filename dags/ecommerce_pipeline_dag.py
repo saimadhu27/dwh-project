@@ -61,7 +61,7 @@ default_args = {
 with DAG(
     dag_id="ecommerce_pipeline",
     description="ingest CSVs → RAW → dbt incremental staging → test → marts → test on Snowflake",
-    schedule_interval="0 6 * * *",
+    schedule_interval="0 16 * * *",
     start_date=datetime(2025, 1, 1),
     catchup=False,
     default_args=default_args,

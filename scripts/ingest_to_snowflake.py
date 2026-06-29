@@ -72,6 +72,7 @@ def load_partition(conn, table_name: str, partition_date: str):
         return 0
 
     df = pd.read_csv(csv_path)  # read everything as str to preserve raw values
+    df["_run_date"] = partition_date
     df["_ingested_at"] = str(datetime.now(timezone.utc).replace(tzinfo=None))
 
     # Snowflake write_pandas requires uppercase column names
@@ -80,6 +81,9 @@ def load_partition(conn, table_name: str, partition_date: str):
 
     with conn.cursor() as cur:
         ensure_table(cur, table_name, df)
+        # Delete-insert makes ingestion idempotent: reruns for the same date
+        # replace the partition rather than appending duplicates.
+        cur.execute(f'DELETE FROM RAW."{target_table}" WHERE "_RUN_DATE" = %s', (partition_date,))
 
     success, nchunks, nrows, _ = write_pandas(
         conn,
@@ -87,7 +91,7 @@ def load_partition(conn, table_name: str, partition_date: str):
         table_name=target_table,
         schema="RAW",
         auto_create_table=False,
-        overwrite=False,  # append — staging models dedup by ingested_at
+        overwrite=False,
         quote_identifiers=True,
     )
     if not success:

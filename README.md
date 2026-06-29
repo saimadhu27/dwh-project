@@ -226,6 +226,48 @@ python scripts/generator.py --date 2026-06-28 --orders 1000
 
 ---
 
+## Scalability & Production Readiness
+ 
+This project is designed with scale in mind. Below are the decisions made to ensure the pipeline remains performant and reliable as data volumes grow.
+ 
+### Ingestion Layer
+ 
+- **Chunked loading over full-file reads:** For large CSV files (GBs), the ingest script avoids loading entire files into memory. Data is processed in chunks and streamed into Snowflake, keeping memory footprint constant regardless of file size.
+- **Snowflake COPY INTO over row-by-row inserts:** Bulk loading via `COPY INTO` from a Snowflake stage is orders of magnitude faster than inserting row-by-row and is Snowflake's recommended pattern for large file ingestion.
+### Transformation Layer (dbt + Snowflake)
+ 
+- **Incremental models over full refresh:** All transactional models (`stg_orders`, `fct_orders`, `fct_order_items`, etc.) use `materialized='incremental'` with a watermark on `_ingested_at`. Only new rows are processed each run — the pipeline does not reprocess the entire history daily, keeping compute costs low as the dataset grows.
+- **Views for reference tables:** `stg_customers` and `stg_products` are views that always deduplicate across full history without materialising redundant data.
+- **Clustering keys on Snowflake tables:** Fact tables are clustered on high-cardinality filter columns (`order_date`, `_ingested_at`) to enable partition pruning and avoid full table scans on large datasets.
+- **Pushdown predicates:** dbt incremental logic filters at the SQL level, letting Snowflake's query optimiser prune micro-partitions before scanning — critical for tables with hundreds of millions of rows.
+### Orchestration Layer (Airflow)
+ 
+- **Parallel task execution:** Staging models and mart models run in parallel task groups rather than sequentially. A failure in one table (e.g. `stg_reviews`) does not block unrelated tables (e.g. `stg_orders`) from processing.
+- **Retries with backoff:** All tasks are configured with `retries=3` and `retry_delay` to handle transient failures (network blips, Snowflake warehouse cold starts) without manual intervention.
+- **Execution timeouts:** Tasks have `execution_timeout` set to prevent hung tasks from blocking the entire DAG indefinitely.
+- **`catchup=False` + `max_active_runs=1`:** Prevents runaway backfill cascades and ensures only one pipeline instance runs at a time, avoiding race conditions on Snowflake tables.
+### Warehouse Sizing Strategy
+ 
+| Workload | Warehouse Size | Rationale |
+|---|---|---|
+| Ingestion (COPY INTO) | X-Small | Low compute, I/O bound |
+| dbt transformations | Small–Medium | Scales with daily volume |
+| BI / reporting queries | X-Small | Concurrent, short-lived queries |
+ 
+Separate warehouses per workload ensure a heavy dbt run does not compete with live dashboard queries for compute resources.
+ 
+### What Would Change at 10× Scale
+ 
+| Current | At Scale |
+|---|---|
+| Python + Faker CSV generator | Real source system connectors (Fivetran, Airbyte) |
+| Local CSV files | S3/GCS data lake with partitioned Parquet |
+| Snowflake X-Small warehouse | Auto-scaling warehouse clusters |
+| Single Airflow instance (Docker) | Managed Airflow (MWAA or Astronomer) |
+| Daily batch | Near-real-time with Kafka + micro-batch |
+ 
+---
+
 ## Assumptions & Design Decisions
 
 - **T-1 pipeline:** Data is available next morning. Not a real-time system.
