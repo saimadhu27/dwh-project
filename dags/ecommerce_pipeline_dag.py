@@ -14,7 +14,8 @@ Task execution order:
           -> test_staging
             -> dim_* / fct_* models  [5 tasks, parallel]
                 fct_orders / fct_order_items: incremental; dim_*: full-refresh tables
-              -> test_marts
+              -> mart_revenue_summary  # full-refresh; depends on fct_orders + fct_order_items + dim_products
+                -> test_marts
 """
 
 from __future__ import annotations
@@ -128,8 +129,13 @@ with DAG(
 
     mart_models = [dim_date, dim_customers, dim_products, fct_orders, fct_order_items]
 
-    # Layer 3b: test marts
+    # Layer 3b: mart_revenue_summary depends on fct_orders + fct_order_items + dim_products
+    mart_revenue_summary = dbt_task(
+        "run_mart_revenue_summary", "run --select mart_revenue_summary"
+    )
+
+    # Layer 3c: test marts
     test_marts = dbt_task("test_marts", "test --select marts")
 
     # Dependency chain
-    generate_data >> ingest_raw_files >> source_freshness >> deps >> staging_models >> test_staging >> mart_models >> test_marts
+    generate_data >> ingest_raw_files >> source_freshness >> deps >> staging_models >> test_staging >> mart_models >> mart_revenue_summary >> test_marts

@@ -22,7 +22,11 @@ import uuid
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import os
+
 import pandas as pd
+import snowflake.connector
+from dotenv import load_dotenv
 from faker import Faker
 
 # ---------------------------------------------------------------------------
@@ -166,26 +170,61 @@ def _jitter_price(price: float, pct: float = 0.05) -> float:
 # ---------------------------------------------------------------------------
 
 def fetch_existing_ids(table: str, id_col: str) -> list[str]:
-    """Return all IDs across every date partition on disk.
+    """Return all IDs for a reference table.
 
-    Reads local CSVs (data/{table}/*/{table}.csv) instead of Snowflake so that
-    historical IDs survive even when the ingest script uses overwrite=True.
+    Tries local CSVs first (fast, works locally). Falls back to Snowflake RAW
+    when running in Docker/Airflow where historical partitions aren't on disk —
+    this is what keeps FK references valid across days.
     """
     table_dir = DATA_ROOT / table
-    if not table_dir.exists():
-        log.info("No local data found for %s — starting fresh", table)
+    ids: list[str] = []
+
+    if table_dir.exists():
+        for csv_path in sorted(table_dir.glob(f"*/{table}.csv")):
+            try:
+                df = pd.read_csv(csv_path, usecols=[id_col])
+                ids.extend(df[id_col].dropna().astype(str).tolist())
+            except Exception as e:
+                log.warning("Could not read %s: %s", csv_path, e)
+
+    if ids:
+        log.info("Fetched %s existing %s from local CSVs", f"{len(ids):,}", f"{table}.{id_col}")
+        return ids
+
+    log.info("No local CSVs for %s — querying Snowflake RAW", table)
+    return _fetch_ids_from_snowflake(table, id_col)
+
+
+def _fetch_ids_from_snowflake(table: str, id_col: str) -> list[str]:
+    """Query Snowflake RAW for all distinct IDs in a reference table."""
+    load_dotenv(_repo_root / ".env")
+    required = ["SNOWFLAKE_ACCOUNT", "SNOWFLAKE_USER", "SNOWFLAKE_PASSWORD", "SNOWFLAKE_DATABASE"]
+    missing = [k for k in required if not os.environ.get(k)]
+    if missing:
+        log.warning("Missing Snowflake env vars %s — starting with empty %s pool", missing, table)
         return []
 
-    ids: list[str] = []
-    for csv_path in sorted(table_dir.glob(f"*/{table}.csv")):
-        try:
-            df = pd.read_csv(csv_path, usecols=[id_col])
-            ids.extend(df[id_col].dropna().astype(str).tolist())
-        except Exception as e:
-            log.warning("Could not read %s: %s", csv_path, e)
-
-    log.info("Fetched %s existing %s from local CSVs", f"{len(ids):,}", f"{table}.{id_col}")
-    return ids
+    raw_table = f"{table.upper()}_RAW"
+    col = id_col.upper()
+    try:
+        conn = snowflake.connector.connect(
+            account=os.environ["SNOWFLAKE_ACCOUNT"],
+            user=os.environ["SNOWFLAKE_USER"],
+            password=os.environ["SNOWFLAKE_PASSWORD"],
+            role=os.environ.get("SNOWFLAKE_ROLE", "SYSADMIN"),
+            warehouse=os.environ.get("SNOWFLAKE_WAREHOUSE", "COMPUTE_WH"),
+            database=os.environ["SNOWFLAKE_DATABASE"],
+            schema="RAW",
+        )
+        with conn.cursor() as cur:
+            cur.execute(f'SELECT DISTINCT "{col}" FROM RAW."{raw_table}" WHERE "{col}" IS NOT NULL')
+            ids = [str(row[0]) for row in cur.fetchall()]
+        conn.close()
+        log.info("Fetched %s existing %s from Snowflake", f"{len(ids):,}", f"{table}.{id_col}")
+        return ids
+    except Exception as e:
+        log.warning("Snowflake query failed for %s: %s — starting with empty pool", table, e)
+        return []
 
 
 # ---------------------------------------------------------------------------

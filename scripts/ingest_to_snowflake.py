@@ -81,6 +81,13 @@ def load_partition(conn, table_name: str, partition_date: str):
 
     with conn.cursor() as cur:
         ensure_table(cur, table_name, df)
+        # Backfill _RUN_DATE column if the table was created before it was added.
+        cur.execute(
+            f'ALTER TABLE RAW."{target_table}" ADD COLUMN IF NOT EXISTS "_RUN_DATE" VARCHAR'
+        )
+        cur.execute(
+            f'ALTER TABLE RAW."{target_table}" ADD COLUMN IF NOT EXISTS "_INGESTED_AT" VARCHAR'
+        )
         # Delete-insert makes ingestion idempotent: reruns for the same date
         # replace the partition rather than appending duplicates.
         cur.execute(f'DELETE FROM RAW."{target_table}" WHERE "_RUN_DATE" = %s', (partition_date,))

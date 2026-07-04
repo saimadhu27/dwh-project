@@ -269,6 +269,96 @@ models:
                 where: "margin_pct is not null"
 
   ## ───────────────────────────────────────────
+  ## mart_revenue_summary — executive summary
+  ## ───────────────────────────────────────────
+  - name: mart_revenue_summary
+    description: >
+      Executive summary fact. Grain: one row per order_date x channel x category.
+      Pre-aggregated revenue, margin, discount, and satisfaction metrics — answers
+      "How's the business doing and where's it coming from?" without requiring any
+      joins in Power BI. Order-level discounts are prorated to each line by its
+      share of order gross revenue before aggregation.
+
+    columns:
+
+      - name: order_date
+        description: Date orders were placed. Relate to dim_date.date_day in Power BI.
+        tests:
+          - not_null
+
+      - name: channel
+        description: Sales channel (mobile, web, in-store, other).
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - mobile
+                - web
+                - in-store
+                - other
+
+      - name: category
+        description: Product category. 'Unknown' when product data is missing.
+        tests:
+          - not_null
+
+      - name: order_count
+        description: Distinct orders placed on this date / channel / category.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+
+      - name: gross_revenue
+        description: Sum of unit_price × quantity before any discounts.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+
+      - name: net_revenue
+        description: >
+          gross_revenue minus line discounts minus prorated order-level discounts.
+          This is the true revenue collected by the business.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              severity: warn
+
+      - name: gross_profit
+        description: net_revenue minus total COGS. Null when product cost data is missing.
+
+      - name: gross_margin_pct
+        description: gross_profit / net_revenue. Null when cost data is missing.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
+              severity: warn
+              config:
+                where: "gross_margin_pct is not null"
+
+      - name: total_discount_rate
+        description: (line_discounts + prorated_order_discounts) / gross_revenue.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
+              config:
+                where: "total_discount_rate is not null"
+
+      - name: avg_order_value
+        description: Net revenue divided by distinct order count.
+
+      - name: avg_review_rating
+        description: Average review rating for orders in this group. Null when no reviews exist.
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+              config:
+                where: "avg_review_rating is not null"
+
+  ## ───────────────────────────────────────────
   ## dim_date
   ## ───────────────────────────────────────────
   - name: dim_date
